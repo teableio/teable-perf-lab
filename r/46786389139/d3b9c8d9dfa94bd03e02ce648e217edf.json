@@ -1,0 +1,4431 @@
+{
+  "traceId": "d3b9c8d9dfa94bd03e02ce648e217edf",
+  "spans": [
+    {
+      "id": "5b4aa017e42a5a51",
+      "name": "PATCH /api/table/:tableId/record",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193121000,
+      "durationUs": 2136082,
+      "tags": {
+        "client.address": "::ffff:127.0.0.1",
+        "http.method": "PATCH",
+        "http.request.method": "PATCH",
+        "http.response.status_code": "200",
+        "http.route": "/api/table/:tableId/record",
+        "http.status_code": "200",
+        "http.target": "/api/table/tble1TnvYmfwd37lZiS/record",
+        "http.url": "http://127.0.0.1:34993/api/table/tble1TnvYmfwd37lZiS/record",
+        "nest.controller": "RecordController",
+        "nest.handler": "updateRecords",
+        "network.peer.address": "::ffff:127.0.0.1",
+        "network.peer.port": "40622",
+        "network.protocol.version": "1.1",
+        "otel.scope.name": "@opentelemetry/instrumentation-http",
+        "otel.scope.version": "0.223.0",
+        "responseStatusCode": "200",
+        "server.address": "127.0.0.1",
+        "server.port": "34993",
+        "span.kind": "server",
+        "teable.app.id": "",
+        "teable.client": "",
+        "teable.request.attribution": "v1",
+        "teable.route.controller": "RecordController",
+        "teable.route.full": "PATCH /api/table/:tableId/record",
+        "teable.route.handler": "updateRecords",
+        "teable.space.id": "spcTestSpaceId",
+        "teable.space.plan": "free",
+        "teable.user.id": "usrTestUserId",
+        "teable.user.is_api": "false",
+        "teable.user.is_app": "false",
+        "teable.v2.enabled": "false",
+        "teable.v2.feature": "updateRecords",
+        "teable.v2.reason": "disabled",
+        "url.path": "/api/table/tble1TnvYmfwd37lZiS/record",
+        "url.scheme": "http",
+        "user_agent.original": "node"
+      }
+    },
+    {
+      "id": "503d99980410af50",
+      "parentId": "60157b30fc060959",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193131000,
+      "durationUs": 5056,
+      "tags": {
+        "method": "findUnique",
+        "model": "TableMeta",
+        "name": "TableMeta.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "60157b30fc060959",
+      "parentId": "c8d02e0f30811772",
+      "name": "MetaAncestryCache.get",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193131000,
+      "durationUs": 5217,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.cache.enabled": "true",
+        "teable.cache.hit": "false",
+        "teable.meta.model": "table",
+        "teable.meta.operation": "findUnique",
+        "teable.meta.resource_id": "tble1TnvYmfwd37lZiS"
+      }
+    },
+    {
+      "id": "c8d02e0f30811772",
+      "parentId": "5b4aa017e42a5a51",
+      "name": "V2FeatureGuard.canActivate",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193131000,
+      "durationUs": 6762,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.precommand.stage": "canary",
+        "teable.v2.enabled": "false",
+        "teable.v2.feature": "updateRecords",
+        "teable.v2.reason": "disabled"
+      }
+    },
+    {
+      "id": "545c45fdd52e9ac6",
+      "parentId": "503d99980410af50",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193131833,
+      "durationUs": 3759,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "3874d52be48ca18a",
+      "parentId": "545c45fdd52e9ac6",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193132231,
+      "durationUs": 1976,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\", \"public\".\"table_meta\".\"name\", \"public\".\"table_meta\".\"description\", \"public\".\"table_meta\".\"icon\", \"public\".\"table_meta\".\"db_table_name\", \"public\".\"table_meta\".\"db_view_name\", \"public\".\"table_meta\".\"search_index\", \"public\".\"table_meta\".\"search_index_policy\", \"public\".\"table_meta\".\"query_index_policy\", \"public\".\"table_meta\".\"provision_state\"::text, \"public\".\"table_meta\".\"actor_storage_version\", \"public\".\"table_meta\".\"version\", \"public\".\"table_meta\".\"order\", \"public\".\"table_meta\".\"created_time\", \"public\".\"table_meta\".\"last_modified_time\", \"public\".\"table_meta\".\"deleted_time\", \"public\".\"table_meta\".\"created_by\", \"public\".\"table_meta\".\"last_modified_by\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "432df09af9dbc08c",
+      "parentId": "545c45fdd52e9ac6",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193134306,
+      "durationUs": 610,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"base\".\"id\", \"public\".\"base\".\"space_id\", \"public\".\"base\".\"name\", \"public\".\"base\".\"order\", \"public\".\"base\".\"icon\", \"public\".\"base\".\"schema_pass\", \"public\".\"base\".\"v2_enabled\", \"public\".\"base\".\"provision_state\"::text, \"public\".\"base\".\"deleted_time\", \"public\".\"base\".\"created_time\", \"public\".\"base\".\"created_by\", \"public\".\"base\".\"last_modified_by\", \"public\".\"base\".\"last_modified_time\" FROM \"public\".\"base\" WHERE \"public\".\"base\".\"id\" IN ($1) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "c02214506d42f993",
+      "parentId": "c8d02e0f30811772",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193137000,
+      "durationUs": 1028,
+      "tags": {
+        "method": "findUnique",
+        "model": "Setting",
+        "name": "Setting.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "948551fc52e5ad3a",
+      "parentId": "c02214506d42f993",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193137236,
+      "durationUs": 661,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "31345e098673f24c",
+      "parentId": "948551fc52e5ad3a",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193137353,
+      "durationUs": 522,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"setting\".\"name\", \"public\".\"setting\".\"content\" FROM \"public\".\"setting\" WHERE (\"public\".\"setting\".\"name\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "6fa4f2049dc50224",
+      "parentId": "f4d7eefde87f0b67",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193138000,
+      "durationUs": 909,
+      "tags": {
+        "method": "findUnique",
+        "model": "Setting",
+        "name": "Setting.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "f4d7eefde87f0b67",
+      "parentId": "5b4aa017e42a5a51",
+      "name": "V2FeatureGuard.canActivate",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193138000,
+      "durationUs": 1324,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.precommand.stage": "canary",
+        "teable.v2.enabled": "false",
+        "teable.v2.feature": "updateRecords",
+        "teable.v2.reason": "disabled"
+      }
+    },
+    {
+      "id": "8df9c922e003250b",
+      "parentId": "f4d7eefde87f0b67",
+      "name": "MetaAncestryCache.get",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193138000,
+      "durationUs": 11,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.cache.enabled": "true",
+        "teable.cache.hit": "true",
+        "teable.meta.model": "table",
+        "teable.meta.operation": "findUnique",
+        "teable.meta.resource_id": "tble1TnvYmfwd37lZiS"
+      }
+    },
+    {
+      "id": "fce026f70f8d5250",
+      "parentId": "6fa4f2049dc50224",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193138671,
+      "durationUs": 615,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ab246795582e19ff",
+      "parentId": "fce026f70f8d5250",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193138758,
+      "durationUs": 511,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"setting\".\"name\", \"public\".\"setting\".\"content\" FROM \"public\".\"setting\" WHERE (\"public\".\"setting\".\"name\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "6d76bb3429cf03c4",
+      "parentId": "5b4aa017e42a5a51",
+      "name": "AuthorityGuard.canActivate",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193139000,
+      "durationUs": 2057,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.precommand.stage": "authority",
+        "teable.table_id": "tble1TnvYmfwd37lZiS"
+      }
+    },
+    {
+      "id": "cffc5316311d6dae",
+      "parentId": "6d76bb3429cf03c4",
+      "name": "MetaAncestryCache.get",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193139000,
+      "durationUs": 8,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.cache.enabled": "true",
+        "teable.cache.hit": "true",
+        "teable.meta.model": "table",
+        "teable.meta.operation": "findUnique",
+        "teable.meta.resource_id": "tble1TnvYmfwd37lZiS"
+      }
+    },
+    {
+      "id": "b3429a9b7605bde8",
+      "parentId": "6d76bb3429cf03c4",
+      "name": "MetaAncestryCache.get",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193139000,
+      "durationUs": 13,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.cache.enabled": "true",
+        "teable.cache.hit": "true",
+        "teable.meta.model": "table",
+        "teable.meta.operation": "findUnique",
+        "teable.meta.resource_id": "tble1TnvYmfwd37lZiS"
+      }
+    },
+    {
+      "id": "07c8d185b9b93390",
+      "parentId": "6d76bb3429cf03c4",
+      "name": "MetaAncestryCache.get",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193140000,
+      "durationUs": 12,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.cache.enabled": "true",
+        "teable.cache.hit": "true",
+        "teable.meta.model": "base",
+        "teable.meta.operation": "findUnique",
+        "teable.meta.resource_id": "bseTestBaseId"
+      }
+    },
+    {
+      "id": "c753a8f252142a59",
+      "parentId": "6d76bb3429cf03c4",
+      "name": "MetaAncestryCache.get",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193140000,
+      "durationUs": 1133,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.cache.enabled": "true",
+        "teable.cache.hit": "false",
+        "teable.meta.model": "space",
+        "teable.meta.operation": "findUnique",
+        "teable.meta.resource_id": "spcTestSpaceId"
+      }
+    },
+    {
+      "id": "62d851ef04be8c68",
+      "parentId": "c753a8f252142a59",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193140000,
+      "durationUs": 1032,
+      "tags": {
+        "method": "findUnique",
+        "model": "Space",
+        "name": "Space.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "07eeb3983c0b8b4c",
+      "parentId": "62d851ef04be8c68",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193140603,
+      "durationUs": 726,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "9810588c47ec15fb",
+      "parentId": "07eeb3983c0b8b4c",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193140740,
+      "durationUs": 550,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space\".\"id\", \"public\".\"space\".\"name\", \"public\".\"space\".\"avatar\", \"public\".\"space\".\"credit\", \"public\".\"space\".\"deleted_time\", \"public\".\"space\".\"created_time\", \"public\".\"space\".\"created_by\", \"public\".\"space\".\"last_modified_by\", \"public\".\"space\".\"last_modified_time\", \"public\".\"space\".\"is_template\" FROM \"public\".\"space\" WHERE (\"public\".\"space\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "95bc688b3669abc0",
+      "parentId": "5b4aa017e42a5a51",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193141000,
+      "durationUs": 1054,
+      "tags": {
+        "method": "findMany",
+        "model": "AppLogin",
+        "name": "AppLogin.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "389c2712999b4f1f",
+      "parentId": "95bc688b3669abc0",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193141851,
+      "durationUs": 745,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "1f6b253008378913",
+      "parentId": "389c2712999b4f1f",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193142049,
+      "durationUs": 515,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"app_login_config\".\"id\", \"public\".\"app_login_config\".\"user_table_id\", \"public\".\"app_login_config\".\"published_user_table_id\", \"public\".\"app_login_config\".\"config\", \"public\".\"app_login_config\".\"published_config\", \"public\".\"app_login_config\".\"app_id\" FROM \"public\".\"app_login_config\" WHERE (\"public\".\"app_login_config\".\"user_table_id\" = $1 OR \"public\".\"app_login_config\".\"published_user_table_id\" = $2) OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "a4bfa3dd7a711ebe",
+      "parentId": "cbabe4a581fb930a",
+      "name": "RecordModifyService.updateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193150000,
+      "durationUs": 2062090,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordModifyService.updateRecords"
+      }
+    },
+    {
+      "id": "cbabe4a581fb930a",
+      "parentId": "5b4aa017e42a5a51",
+      "name": "RecordOpenApiService.updateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193150000,
+      "durationUs": 2062141,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordOpenApiService.updateRecords"
+      }
+    },
+    {
+      "id": "a0a5ef062537e834",
+      "parentId": "bc7d7ac59fea68b3",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193150000,
+      "durationUs": 1626,
+      "tags": {
+        "method": "findUnique",
+        "model": "TableMeta",
+        "name": "TableMeta.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "bc7d7ac59fea68b3",
+      "parentId": "a4bfa3dd7a711ebe",
+      "name": "SpaceDataDbMigrationGuardService.assertTableRecordWritable",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193150000,
+      "durationUs": 6087,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.precommand.stage": "migration",
+        "teable.table_id": "tble1TnvYmfwd37lZiS"
+      }
+    },
+    {
+      "id": "a446e3828b67885b",
+      "parentId": "a0a5ef062537e834",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193151010,
+      "durationUs": 1276,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ebbb3a4e1d26c084",
+      "parentId": "a446e3828b67885b",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193151167,
+      "durationUs": 533,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "561a7a278f6f2c23",
+      "parentId": "a446e3828b67885b",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193151736,
+      "durationUs": 510,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"base\".\"id\", \"public\".\"base\".\"space_id\" FROM \"public\".\"base\" WHERE \"public\".\"base\".\"id\" IN ($1) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "8f30b1e526cf3979",
+      "parentId": "bc7d7ac59fea68b3",
+      "name": "SpaceDataDbMigrationGuardService.findActiveBaseMove",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193152000,
+      "durationUs": 1121,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "b1a672301245070a",
+      "parentId": "8f30b1e526cf3979",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193152000,
+      "durationUs": 1037,
+      "tags": {
+        "method": "findFirst",
+        "model": "BaseDataDbMoveJob",
+        "name": "BaseDataDbMoveJob.findFirst",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "3db7b7329d42d92e",
+      "parentId": "b1a672301245070a",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193152705,
+      "durationUs": 751,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "9ade1f3ac0335e20",
+      "parentId": "3db7b7329d42d92e",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193152849,
+      "durationUs": 581,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"base_data_db_move_job\".\"id\", \"public\".\"base_data_db_move_job\".\"state\"::text FROM \"public\".\"base_data_db_move_job\" WHERE (\"public\".\"base_data_db_move_job\".\"base_id\" = $1 AND \"public\".\"base_data_db_move_job\".\"state\" IN (CAST($2::text AS \"public\".\"BaseDataDbMoveJobState\"),CAST($3::text AS \"public\".\"BaseDataDbMoveJobState\"),CAST($4::text AS \"public\".\"BaseDataDbMoveJobState\"),CAST($5::text AS \"public\".\"BaseDataDbMoveJobState\"))) LIMIT $6 OFFSET $7",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "1e696ed0cacc46ad",
+      "parentId": "bc7d7ac59fea68b3",
+      "name": "SpaceDataDbMigrationGuardService.assertSpaceRecordWritable",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193153000,
+      "durationUs": 3221,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.space_id": "spcTestSpaceId"
+      }
+    },
+    {
+      "id": "44b6f920b4e91875",
+      "parentId": "1e696ed0cacc46ad",
+      "name": "SpaceDataDbMigrationGuardService.assertSpaceDataDbHealthy",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193153000,
+      "durationUs": 1077,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "d6ffb44d904227e4",
+      "parentId": "44b6f920b4e91875",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193153000,
+      "durationUs": 977,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "c885b96fb8db790b",
+      "parentId": "d6ffb44d904227e4",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193153876,
+      "durationUs": 680,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "d5e19cd08e9aa419",
+      "parentId": "c885b96fb8db790b",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193153995,
+      "durationUs": 528,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"mode\"::text, \"public\".\"space_data_db_binding\".\"data_db_connection_id\" FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "5da2cecdceecc4ae",
+      "parentId": "1e696ed0cacc46ad",
+      "name": "SpaceDataDbMigrationGuardService.findActiveMigrationForSpace",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193154000,
+      "durationUs": 2126,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "bba4da519d44c9d0",
+      "parentId": "5da2cecdceecc4ae",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193154000,
+      "durationUs": 1040,
+      "tags": {
+        "method": "findFirst",
+        "model": "SpaceDataDbMigrationJob",
+        "name": "SpaceDataDbMigrationJob.findFirst",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "37282aa3e9d1a993",
+      "parentId": "bba4da519d44c9d0",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193154919,
+      "durationUs": 764,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "0652fd509b3afb19",
+      "parentId": "5da2cecdceecc4ae",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193155000,
+      "durationUs": 971,
+      "tags": {
+        "method": "findMany",
+        "model": "SpaceDataDbMigrationJob",
+        "name": "SpaceDataDbMigrationJob.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ceaf7652771c564d",
+      "parentId": "37282aa3e9d1a993",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193155055,
+      "durationUs": 602,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_migration_job\".\"id\", \"public\".\"space_data_db_migration_job\".\"state\"::text FROM \"public\".\"space_data_db_migration_job\" WHERE (\"public\".\"space_data_db_migration_job\".\"space_id\" = $1 AND \"public\".\"space_data_db_migration_job\".\"state\" IN (CAST($2::text AS \"public\".\"SpaceDataDbMigrationJobState\"),CAST($3::text AS \"public\".\"SpaceDataDbMigrationJobState\"))) LIMIT $4 OFFSET $5",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "b7b71963a3d0b456",
+      "parentId": "0652fd509b3afb19",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193155989,
+      "durationUs": 699,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "9a9d86aa5ac43249",
+      "parentId": "2b337fabe4e5f37e",
+      "name": "RecordUpdateService.updateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193156000,
+      "durationUs": 2054782,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "2b9cb1d73df33e99",
+      "parentId": "9a9d86aa5ac43249",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193156000,
+      "durationUs": 1009,
+      "tags": {
+        "method": "findMany",
+        "model": "AppLogin",
+        "name": "AppLogin.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "2b337fabe4e5f37e",
+      "parentId": "a4bfa3dd7a711ebe",
+      "name": "RecordUpdateService.updateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193156000,
+      "durationUs": 2055975,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordUpdateService.updateRecords"
+      }
+    },
+    {
+      "id": "654d94d3372a8317",
+      "parentId": "b7b71963a3d0b456",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193156150,
+      "durationUs": 512,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_migration_job\".\"id\", \"public\".\"space_data_db_migration_job\".\"state\"::text, \"public\".\"space_data_db_migration_job\".\"space_id\", \"public\".\"space_data_db_migration_job\".\"inventory\" FROM \"public\".\"space_data_db_migration_job\" WHERE \"public\".\"space_data_db_migration_job\".\"state\" IN (CAST($1::text AS \"public\".\"SpaceDataDbMigrationJobState\"),CAST($2::text AS \"public\".\"SpaceDataDbMigrationJobState\")) OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "7e7ccee962a5e6c0",
+      "parentId": "2b9cb1d73df33e99",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193157112,
+      "durationUs": 704,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ee6e3480dfb54c1d",
+      "parentId": "7e7ccee962a5e6c0",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193157286,
+      "durationUs": 501,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"app_login_config\".\"id\", \"public\".\"app_login_config\".\"user_table_id\", \"public\".\"app_login_config\".\"published_user_table_id\", \"public\".\"app_login_config\".\"config\", \"public\".\"app_login_config\".\"published_config\", \"public\".\"app_login_config\".\"app_id\" FROM \"public\".\"app_login_config\" WHERE (\"public\".\"app_login_config\".\"user_table_id\" = $1 OR \"public\".\"app_login_config\".\"published_user_table_id\" = $2) OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "08c3e35a47767040",
+      "parentId": "9a9d86aa5ac43249",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193158000,
+      "durationUs": 3570,
+      "tags": {
+        "method": "findMany",
+        "model": "TableMeta",
+        "name": "TableMeta.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "37d05db8d3735530",
+      "parentId": "08c3e35a47767040",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193158182,
+      "durationUs": 2460,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "5c16cae2491ab9f4",
+      "parentId": "37d05db8d3735530",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193158396,
+      "durationUs": 1621,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\", \"public\".\"table_meta\".\"name\", \"public\".\"table_meta\".\"description\", \"public\".\"table_meta\".\"icon\", \"public\".\"table_meta\".\"db_table_name\", \"public\".\"table_meta\".\"db_view_name\", \"public\".\"table_meta\".\"search_index\", \"public\".\"table_meta\".\"search_index_policy\", \"public\".\"table_meta\".\"query_index_policy\", \"public\".\"table_meta\".\"provision_state\"::text, \"public\".\"table_meta\".\"actor_storage_version\", \"public\".\"table_meta\".\"version\", \"public\".\"table_meta\".\"order\", \"public\".\"table_meta\".\"created_time\", \"public\".\"table_meta\".\"last_modified_time\", \"public\".\"table_meta\".\"deleted_time\", \"public\".\"table_meta\".\"created_by\", \"public\".\"table_meta\".\"last_modified_by\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" IN ($1) AND \"public\".\"table_meta\".\"deleted_time\" IS NULL) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "808f5199725cf1d3",
+      "parentId": "9a9d86aa5ac43249",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193161000,
+      "durationUs": 2095,
+      "tags": {
+        "method": "findMany",
+        "model": "Field",
+        "name": "Field.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "88bb577ae23909eb",
+      "parentId": "808f5199725cf1d3",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193161786,
+      "durationUs": 1659,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "e9fa3b8edd0158fa",
+      "parentId": "88bb577ae23909eb",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193162139,
+      "durationUs": 881,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"field\".\"id\", \"public\".\"field\".\"name\", \"public\".\"field\".\"description\", \"public\".\"field\".\"options\", \"public\".\"field\".\"meta\", \"public\".\"field\".\"ai_config\", \"public\".\"field\".\"type\", \"public\".\"field\".\"cell_value_type\", \"public\".\"field\".\"is_multiple_cell_value\", \"public\".\"field\".\"db_field_type\", \"public\".\"field\".\"db_field_name\", \"public\".\"field\".\"provision_state\"::text, \"public\".\"field\".\"not_null\", \"public\".\"field\".\"unique\", \"public\".\"field\".\"is_primary\", \"public\".\"field\".\"is_computed\", \"public\".\"field\".\"is_lookup\", \"public\".\"field\".\"is_conditional_lookup\", \"public\".\"field\".\"is_pending\", \"public\".\"field\".\"has_error\", \"public\".\"field\".\"needs_periodic_refresh\", \"public\".\"field\".\"refresh_cadence\", \"public\".\"field\".\"lookup_linked_field_id\", \"public\".\"field\".\"lookup_options\", \"public\".\"field\".\"table_id\", \"public\".\"field\".\"order\", \"public\".\"field\".\"version\", \"public\".\"field\".\"created_time\", \"public\".\"field\".\"last_modified_time\", \"public\".\"field\".\"deleted_time\", \"public\".\"field\".\"created_by\", \"public\".\"field\".\"last_modified_by\" FROM \"public\".\"field\" WHERE (\"public\".\"field\".\"table_id\" = $1 AND \"public\".\"field\".\"deleted_time\" IS NULL) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "b72ae73bff77994b",
+      "parentId": "67c03bd2b83edbdc",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193164569,
+      "durationUs": 381,
+      "tags": {
+        "db.query.text": "BEGIN",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "6fc87507f483101b",
+      "parentId": "7ae5b8eb96bd08c9",
+      "name": "RecordModifySharedService.validateFieldsAndTypecast",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193165000,
+      "durationUs": 583996,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "7ae5b8eb96bd08c9",
+      "parentId": "16abd938a8e9d369",
+      "name": "RecordModifySharedService.validateFieldsAndTypecast",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193165000,
+      "durationUs": 584257,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordModifySharedService.validateFieldsAndTypecast"
+      }
+    },
+    {
+      "id": "8a7870cb65eb9fa9",
+      "parentId": "16abd938a8e9d369",
+      "name": "SystemFieldService.getModifiedSystemOpsMap",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193749000,
+      "durationUs": 109147,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "SystemFieldService.getModifiedSystemOpsMap"
+      }
+    },
+    {
+      "id": "e4e486160c0e7f1a",
+      "parentId": "8a7870cb65eb9fa9",
+      "name": "SystemFieldService.getModifiedSystemOpsMap",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193749000,
+      "durationUs": 108922,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "aeee248cccea72dc",
+      "parentId": "e4e486160c0e7f1a",
+      "name": "pg.query:BEGIN e2e_test_teable",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193750000,
+      "durationUs": 689,
+      "tags": {
+        "db.namespace": "e2e_test_teable",
+        "db.query.text": "BEGIN",
+        "db.system.name": "postgresql",
+        "otel.scope.name": "@opentelemetry/instrumentation-pg",
+        "otel.scope.version": "0.74.0",
+        "server.address": "127.0.0.1",
+        "server.port": "25432",
+        "span.kind": "client",
+        "teable.db.role": "meta",
+        "teable.db.source": "PRISMA_META_DATABASE_URL",
+        "teable.db.url": "postgresql://teable@127.0.0.1:25432/e2e_test_teable"
+      }
+    },
+    {
+      "id": "084be7155ae03605",
+      "parentId": "e4e486160c0e7f1a",
+      "name": "pg.query:SELECT e2e_test_teable",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193750000,
+      "durationUs": 406,
+      "tags": {
+        "db.namespace": "e2e_test_teable",
+        "db.query.text": "SELECT set_config('application_name', $1, true)",
+        "db.system.name": "postgresql",
+        "otel.scope.name": "@opentelemetry/instrumentation-pg",
+        "otel.scope.version": "0.74.0",
+        "server.address": "127.0.0.1",
+        "server.port": "25432",
+        "span.kind": "client",
+        "teable.db.role": "meta",
+        "teable.db.source": "PRISMA_META_DATABASE_URL",
+        "teable.db.url": "postgresql://teable@127.0.0.1:25432/e2e_test_teable"
+      }
+    },
+    {
+      "id": "8609333582c26be2",
+      "parentId": "e4e486160c0e7f1a",
+      "name": "pg.query:SELECT e2e_test_teable",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193751000,
+      "durationUs": 372,
+      "tags": {
+        "db.namespace": "e2e_test_teable",
+        "db.query.text": "SELECT pg_advisory_xact_lock_shared(hashtextextended($1, 0))",
+        "db.system.name": "postgresql",
+        "otel.scope.name": "@opentelemetry/instrumentation-pg",
+        "otel.scope.version": "0.74.0",
+        "server.address": "127.0.0.1",
+        "server.port": "25432",
+        "span.kind": "client",
+        "teable.db.role": "meta",
+        "teable.db.source": "PRISMA_META_DATABASE_URL",
+        "teable.db.url": "postgresql://teable@127.0.0.1:25432/e2e_test_teable"
+      }
+    },
+    {
+      "id": "e9154135f5a23209",
+      "parentId": "e4e486160c0e7f1a",
+      "name": "pg.query:SELECT e2e_test_teable",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193751000,
+      "durationUs": 305,
+      "tags": {
+        "db.namespace": "e2e_test_teable",
+        "db.query.text": "SELECT set_config('lock_timeout', $1, true)",
+        "db.system.name": "postgresql",
+        "otel.scope.name": "@opentelemetry/instrumentation-pg",
+        "otel.scope.version": "0.74.0",
+        "server.address": "127.0.0.1",
+        "server.port": "25432",
+        "span.kind": "client",
+        "teable.db.role": "meta",
+        "teable.db.source": "PRISMA_META_DATABASE_URL",
+        "teable.db.url": "postgresql://teable@127.0.0.1:25432/e2e_test_teable"
+      }
+    },
+    {
+      "id": "c527b9eafcfafe8e",
+      "parentId": "e4e486160c0e7f1a",
+      "name": "pg.query:SELECT e2e_test_teable",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193752000,
+      "durationUs": 401,
+      "tags": {
+        "db.namespace": "e2e_test_teable",
+        "db.query.text": "SELECT pg_backend_pid() AS \"backendPid\", pg_current_xact_id()::text AS \"transactionId\"",
+        "db.system.name": "postgresql",
+        "otel.scope.name": "@opentelemetry/instrumentation-pg",
+        "otel.scope.version": "0.74.0",
+        "server.address": "127.0.0.1",
+        "server.port": "25432",
+        "span.kind": "client",
+        "teable.db.role": "meta",
+        "teable.db.source": "PRISMA_META_DATABASE_URL",
+        "teable.db.url": "postgresql://teable@127.0.0.1:25432/e2e_test_teable"
+      }
+    },
+    {
+      "id": "5f088b6aac4401e9",
+      "parentId": "e4e486160c0e7f1a",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193752000,
+      "durationUs": 2157,
+      "tags": {
+        "method": "findMany",
+        "model": "TableMeta",
+        "name": "TableMeta.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "b62958ec93194a4a",
+      "parentId": "5f088b6aac4401e9",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193752921,
+      "durationUs": 1350,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "36111e26b6950a27",
+      "parentId": "b62958ec93194a4a",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193753279,
+      "durationUs": 906,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\", \"public\".\"table_meta\".\"db_table_name\", \"public\".\"table_meta\".\"actor_storage_version\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" IN ($1) AND \"public\".\"table_meta\".\"deleted_time\" IS NULL AND \"public\".\"table_meta\".\"provision_state\" = CAST($2::text AS \"public\".\"ProvisionState\")) OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "55aaeac4b0fc9187",
+      "parentId": "e4e486160c0e7f1a",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193757000,
+      "durationUs": 6882,
+      "tags": {
+        "method": "findUnique",
+        "model": "TableMeta",
+        "name": "TableMeta.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "c199dfd86545c312",
+      "parentId": "55aaeac4b0fc9187",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193757520,
+      "durationUs": 6472,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ccf8e8d00a7da547",
+      "parentId": "c199dfd86545c312",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193757703,
+      "durationUs": 5657,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "0d42b8e6e44070ef",
+      "parentId": "c199dfd86545c312",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193763425,
+      "durationUs": 507,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"base\".\"id\", \"public\".\"base\".\"space_id\" FROM \"public\".\"base\" WHERE \"public\".\"base\".\"id\" IN ($1) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "7ed9ba0f38e46797",
+      "parentId": "e4e486160c0e7f1a",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193764000,
+      "durationUs": 5033,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ddf3070c24170115",
+      "parentId": "7ed9ba0f38e46797",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193764518,
+      "durationUs": 4423,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "2b5d6ba50163821c",
+      "parentId": "ddf3070c24170115",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193764794,
+      "durationUs": 4103,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"space_id\", \"public\".\"space_data_db_binding\".\"data_db_connection_id\", \"public\".\"space_data_db_binding\".\"mode\"::text, \"public\".\"space_data_db_binding\".\"state\"::text, \"public\".\"space_data_db_binding\".\"created_by\", \"public\".\"space_data_db_binding\".\"created_time\", \"public\".\"space_data_db_binding\".\"last_modified_time\", \"public\".\"space_data_db_binding\".\"last_history_flushed_at\", \"public\".\"space_data_db_binding\".\"last_removal_flushed_at\" FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "384a909930b214d9",
+      "parentId": "e4e486160c0e7f1a",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193769000,
+      "durationUs": 1278,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "c69611ce9ba1968c",
+      "parentId": "384a909930b214d9",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193769591,
+      "durationUs": 910,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ed2bf286ba144323",
+      "parentId": "c69611ce9ba1968c",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193769719,
+      "durationUs": 749,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"mode\"::text FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "370196db90125036",
+      "parentId": "e4e486160c0e7f1a",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193770000,
+      "durationUs": 87645,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "9ab49e2860855e58",
+      "parentId": "370196db90125036",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193771477,
+      "durationUs": 85990,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "81e864f77172df20",
+      "parentId": "9ab49e2860855e58",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193771722,
+      "durationUs": 85715,
+      "tags": {
+        "db.query.text": "update \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" set \"__last_modified_time\" = '2026-12-02T01:33:13.165Z', \"__last_modified_by\" = 'usrTestUserId', \"__last_modified_by_actor_type\" = 'user', \"__last_modified_by_actor_id\" = 'usrTestUserId' where \"__id\" in ('receSfPcTkVHq7rWsRF', 'recRN2PhBcYkrR6POMX', 'recFHMPs4LMVLqV9Kve', 'reciIb6fza3AvtGIfJm', 'recHxe8RDMRRD7DPNtm', 'recCX44d62jnfT0ISjr', 'recZgpPyQtfGUrIZNiS', 'recMEzIlyYqsHBvmfP9', 'rec25PeTUIhiWM9BZg1', 'recRkWMESJLgISz6UNO', 'recMPNNUYCfru4q9gYg', 'recHiY0EMcdm8U2bYsw', 'recMLbirvLjupTM8Ogi', 'recPg8H0H8116sHjKb8', 'recXHhr71tTMaRq5jS4', 'recBouFpQQZEZKxMd0I', 'recMei6ElHsfJYTeOat', 'recWn1h9joCqiUccwfD', 'rec9HjLQYUOOHM7Qpqe', 'rec2WDiEzQ4aXvhsf6R', 'recsS2hIvCkT22xwB4v', 'reciVcqwUe78pEXhqMk', 'rec2fkwtyaD9RNZUbOD', 'receNIyZNNRk2c2gjBi', 'recMPjHZo71gzUaPbsX', 'recqff45tqJAgzWLxS9', 'rec2z7D6FPXiow0mMRW', 'recHeM7VhCdwPVcn0bt', 'recdyYo1w8TzEqDlket', 'recUX3g1HUt8ZWb16xh', 'rec9xsK968H9AyA8xlP', 'recii9HuaqsNHHnvuHZ', 'recbtI80pPdt4TOfu4c', 'recJ4dcj2nMEcj3LlRJ', 'rec0ApQ5EP17K6LwSBS', 'recwaQC1fBlQIlbQ7Rv', 'recL0He2OUHG4FN2tJf', 'recFLrGm5BnPj8NRKoM', 'reclevjWBTbAsfId3uu', 'rec1V2LJJO20LqA618D', 'rectvasKXsUtYGbYidQ', 'recNsMYNVciRcRuxrEu', 'rec5M9rHGU8tIffwEJO', 'recssyzn3NtOg00J7HO', 'recvSncfCgATmkQqOcy', 'recipMzVAwKw7Ruot0Z', 'rec2R34YPcHyyXxbBUL', 'receE6WeMKI9Wx4LrK6', 'recL2zkXyeJS4vrDx1v', 'recc7F5dP0PTWHSZzJ9', 'recpr69spU1gkFqk7mn', 'rec5JyfmScJ4C7RVQgr', 'rec6cp5JE2Q5oE1fGF5', 'reckL2ybY2BMCbFsg3H', 'recIfKtLIqUBxyLkRks', 'recBH9jNf0M9Kmij6H0', 'reclpMj1M2kM9N8BR4v', 'recroKNPMI8BPiO5Fui', 'recxs7NdSoTBHs532Nd', 'recwxrr2uVFreX511ZI', 'recBrT4a0TUXkbSF9vr', 'recOwFJvo42aEUzbo6R', 'recPXAMGWLPV75Lsc0T', 'recIBkBKiTA9VTs1izN', 'rec3z9qyQda3b7Eyv79', 'recoSCXWNePfvOO2kqO', 'recaUMV1vlkDXSdWjsT', 'recHw7ZuVm1B8ZSpmW6', 'recgbSGXdjJJTiUAXpR', 'recNg3ysyGxBqwJAfjC', 'rec3BBoegFgyupVZdlG', 'recolxCrsuwhRzsrKPB', 'rects9951l6TN4DQ0z9', 'recwX1LLh5w6l1MNWBC', 'rechJl7neqAsZg6qYbn', 'recMvJuk33dQV1gm14B', 'rec7NvpFgte30kutkIy', 'recEeW…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "f3a866825fa511e9",
+      "parentId": "16abd938a8e9d369",
+      "name": "RecordModifySharedService.generateCellContexts",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193860000,
+      "durationUs": 115991,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordModifySharedService.generateCellContexts"
+      }
+    },
+    {
+      "id": "d76fa0de6092c0e6",
+      "parentId": "7cb1c5a1c4d21fcf",
+      "name": "RecordService.getSnapshotBulk",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193860000,
+      "durationUs": 113056,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordService.getSnapshotBulk"
+      }
+    },
+    {
+      "id": "df70c4d1b5253615",
+      "parentId": "d76fa0de6092c0e6",
+      "name": "RecordService.getDbTableName",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193860000,
+      "durationUs": 1733,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordService.getDbTableName"
+      }
+    },
+    {
+      "id": "7cb1c5a1c4d21fcf",
+      "parentId": "f3a866825fa511e9",
+      "name": "RecordModifySharedService.generateCellContexts",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193860000,
+      "durationUs": 115758,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "f88cc3254d13d401",
+      "parentId": "df70c4d1b5253615",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193860000,
+      "durationUs": 1585,
+      "tags": {
+        "method": "findUniqueOrThrow",
+        "model": "TableMeta",
+        "name": "TableMeta.findUniqueOrThrow",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "43675b76b208f231",
+      "parentId": "f88cc3254d13d401",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193860448,
+      "durationUs": 1001,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "aeff84bfb92f7f4b",
+      "parentId": "43675b76b208f231",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193860679,
+      "durationUs": 688,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"db_table_name\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "ae1d8db3a7d3d2fa",
+      "parentId": "d76fa0de6092c0e6",
+      "name": "RecordService.getFieldsByProjection",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193861000,
+      "durationUs": 132,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordService.getFieldsByProjection"
+      }
+    },
+    {
+      "id": "ac50f74bfe2fcbeb",
+      "parentId": "d76fa0de6092c0e6",
+      "name": "RecordQueryBuilderService.createRecordQueryBuilder",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193862000,
+      "durationUs": 562,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordQueryBuilderService.createRecordQueryBuilder"
+      }
+    },
+    {
+      "id": "4ef2cd0fd060b028",
+      "parentId": "4385f1c88ab72b74",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193864000,
+      "durationUs": 7244,
+      "tags": {
+        "method": "findUnique",
+        "model": "TableMeta",
+        "name": "TableMeta.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "4385f1c88ab72b74",
+      "parentId": "d76fa0de6092c0e6",
+      "name": "MetaAncestryCache.get",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193864000,
+      "durationUs": 7377,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.cache.enabled": "true",
+        "teable.cache.hit": "false",
+        "teable.meta.model": "table",
+        "teable.meta.operation": "findUnique",
+        "teable.meta.resource_id": "tble1TnvYmfwd37lZiS"
+      }
+    },
+    {
+      "id": "d67cbf0b2932d42f",
+      "parentId": "4ef2cd0fd060b028",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193864731,
+      "durationUs": 5612,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "e3955ffc4bf7b65c",
+      "parentId": "d67cbf0b2932d42f",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193865089,
+      "durationUs": 3441,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\", \"public\".\"table_meta\".\"name\", \"public\".\"table_meta\".\"description\", \"public\".\"table_meta\".\"icon\", \"public\".\"table_meta\".\"db_table_name\", \"public\".\"table_meta\".\"db_view_name\", \"public\".\"table_meta\".\"search_index\", \"public\".\"table_meta\".\"search_index_policy\", \"public\".\"table_meta\".\"query_index_policy\", \"public\".\"table_meta\".\"provision_state\"::text, \"public\".\"table_meta\".\"actor_storage_version\", \"public\".\"table_meta\".\"version\", \"public\".\"table_meta\".\"order\", \"public\".\"table_meta\".\"created_time\", \"public\".\"table_meta\".\"last_modified_time\", \"public\".\"table_meta\".\"deleted_time\", \"public\".\"table_meta\".\"created_by\", \"public\".\"table_meta\".\"last_modified_by\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "d00c2f5d939e4951",
+      "parentId": "d67cbf0b2932d42f",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193868669,
+      "durationUs": 831,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"base\".\"id\", \"public\".\"base\".\"space_id\", \"public\".\"base\".\"name\", \"public\".\"base\".\"order\", \"public\".\"base\".\"icon\", \"public\".\"base\".\"schema_pass\", \"public\".\"base\".\"v2_enabled\", \"public\".\"base\".\"provision_state\"::text, \"public\".\"base\".\"deleted_time\", \"public\".\"base\".\"created_time\", \"public\".\"base\".\"created_by\", \"public\".\"base\".\"last_modified_by\", \"public\".\"base\".\"last_modified_time\" FROM \"public\".\"base\" WHERE \"public\".\"base\".\"id\" IN ($1) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "3228380ca671183f",
+      "parentId": "d76fa0de6092c0e6",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193871000,
+      "durationUs": 1528,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "1a2a3278347e6618",
+      "parentId": "3228380ca671183f",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193872089,
+      "durationUs": 1031,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "5bfc44ecfd04fbb8",
+      "parentId": "1a2a3278347e6618",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193872364,
+      "durationUs": 716,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"space_id\", \"public\".\"space_data_db_binding\".\"data_db_connection_id\", \"public\".\"space_data_db_binding\".\"mode\"::text, \"public\".\"space_data_db_binding\".\"state\"::text, \"public\".\"space_data_db_binding\".\"created_by\", \"public\".\"space_data_db_binding\".\"created_time\", \"public\".\"space_data_db_binding\".\"last_modified_time\", \"public\".\"space_data_db_binding\".\"last_history_flushed_at\", \"public\".\"space_data_db_binding\".\"last_removal_flushed_at\" FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "3f3e0a55744a2980",
+      "parentId": "d76fa0de6092c0e6",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193873000,
+      "durationUs": 74434,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "2c5f6f82e4c8b99c",
+      "parentId": "3f3e0a55744a2980",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193874093,
+      "durationUs": 62157,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "efc8244efb5af9e0",
+      "parentId": "2c5f6f82e4c8b99c",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193874429,
+      "durationUs": 52665,
+      "tags": {
+        "db.query.text": "select \"t_tble1TnvYmfwd37lZiS\".\"__id\", \"t_tble1TnvYmfwd37lZiS\".\"__version\", \"t_tble1TnvYmfwd37lZiS\".\"__auto_number\", \"t_tble1TnvYmfwd37lZiS\".\"__created_time\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_time\", \"t_tble1TnvYmfwd37lZiS\".\"__created_by\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_by\", \"t_tble1TnvYmfwd37lZiS\".\"__created_by_actor_type\" as \"__created_by_actor_type\", \"t_tble1TnvYmfwd37lZiS\".\"__created_by_actor_id\" as \"__created_by_actor_id\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_by_actor_type\" as \"__last_modified_by_actor_type\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_by_actor_id\" as \"__last_modified_by_actor_id\", \"t_tble1TnvYmfwd37lZiS\".\"Start_Date\" as \"Start_Date\", \"t_tble1TnvYmfwd37lZiS\".\"Due_Date\" as \"Due_Date\" from \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" as \"t_tble1TnvYmfwd37lZiS\" where \"__id\" in ('receSfPcTkVHq7rWsRF', 'recRN2PhBcYkrR6POMX', 'recFHMPs4LMVLqV9Kve', 'reciIb6fza3AvtGIfJm', 'recHxe8RDMRRD7DPNtm', 'recCX44d62jnfT0ISjr', 'recZgpPyQtfGUrIZNiS', 'recMEzIlyYqsHBvmfP9', 'rec25PeTUIhiWM9BZg1', 'recRkWMESJLgISz6UNO', 'recMPNNUYCfru4q9gYg', 'recHiY0EMcdm8U2bYsw', 'recMLbirvLjupTM8Ogi', 'recPg8H0H8116sHjKb8', 'recXHhr71tTMaRq5jS4', 'recBouFpQQZEZKxMd0I', 'recMei6ElHsfJYTeOat', 'recWn1h9joCqiUccwfD', 'rec9HjLQYUOOHM7Qpqe', 'rec2WDiEzQ4aXvhsf6R', 'recsS2hIvCkT22xwB4v', 'reciVcqwUe78pEXhqMk', 'rec2fkwtyaD9RNZUbOD', 'receNIyZNNRk2c2gjBi', 'recMPjHZo71gzUaPbsX', 'recqff45tqJAgzWLxS9', 'rec2z7D6FPXiow0mMRW', 'recHeM7VhCdwPVcn0bt', 'recdyYo1w8TzEqDlket', 'recUX3g1HUt8ZWb16xh', 'rec9xsK968H9AyA8xlP', 'recii9HuaqsNHHnvuHZ', 'recbtI80pPdt4TOfu4c', 'recJ4dcj2nMEcj3LlRJ', 'rec0ApQ5EP17K6LwSBS', 'recwaQC1fBlQIlbQ7Rv', 'recL0He2OUHG4FN2tJf', 'recFLrGm5BnPj8NRKoM', 'reclevjWBTbAsfId3uu', 'rec1V2LJJO20LqA618D', 'rectvasKXsUtYGbYidQ', 'recNsMYNVciRcRuxrEu', 'rec5M9rHGU8tIffwEJO', 'recssyzn3NtOg00J7HO', 'recvSncfCgATmkQqOcy', 'recipMzVAwKw7Ruot0Z', 'rec2R34YPcHyyXxbBUL', 'receE6WeMKI9Wx4LrK6', 'recL2zkXyeJS4vrDx1v', 'recc7F5dP0PTWHSZzJ9', 'recpr69spU1gkFqk7mn', 'rec5JyfmScJ4C7RVQgr', 'rec6cp5JE2Q…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "b09559188f095865",
+      "parentId": "d76fa0de6092c0e6",
+      "name": "RecordService.recordsPresignedUrl",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193973000,
+      "durationUs": 22,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "c4611c0209410b94",
+      "parentId": "c23a5e70071ef396",
+      "name": "ComputedOrchestratorService.computeCellChangesForRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193976000,
+      "durationUs": 660499,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "194a07a80b7ff836",
+      "parentId": "c4611c0209410b94",
+      "name": "ComputedOrchestratorService.computeCellChangesForRecordsMulti",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193976000,
+      "durationUs": 660491,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "ComputedOrchestratorService.computeCellChangesForRecordsMulti"
+      }
+    },
+    {
+      "id": "c23a5e70071ef396",
+      "parentId": "16abd938a8e9d369",
+      "name": "ComputedOrchestratorService.computeCellChangesForRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193976000,
+      "durationUs": 660595,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "ComputedOrchestratorService.computeCellChangesForRecords"
+      }
+    },
+    {
+      "id": "55946168f6da5a02",
+      "parentId": "438fa2a3a221ddd5",
+      "name": "ComputedDependencyCollectorService.collect",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193977000,
+      "durationUs": 5752,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "438fa2a3a221ddd5",
+      "parentId": "194a07a80b7ff836",
+      "name": "ComputedDependencyCollectorService.collect",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193977000,
+      "durationUs": 5764,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "ComputedDependencyCollectorService.collect"
+      }
+    },
+    {
+      "id": "e0ec80e31f5991b0",
+      "parentId": "55946168f6da5a02",
+      "name": "ComputedDependencyCollectorService.collectDependentFieldsByTable",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193979000,
+      "durationUs": 2149,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "d9a8bd8aab7d2401",
+      "parentId": "e0ec80e31f5991b0",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193979000,
+      "durationUs": 1822,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "b6a7ee2b27b77ecf",
+      "parentId": "55946168f6da5a02",
+      "name": "ComputedDependencyCollectorService.resolveRelatedLinkFieldIds",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193979000,
+      "durationUs": 17,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "a32145939f68d59f",
+      "parentId": "d9a8bd8aab7d2401",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193979889,
+      "durationUs": 1371,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "8f2a31661a57e614",
+      "parentId": "a32145939f68d59f",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193979975,
+      "durationUs": 1251,
+      "tags": {
+        "db.query.text": "select * from (with recursive \"dep_graph\"(\"from_field_id\", \"to_field_id\") as (select \"from_field_id\", \"to_field_id\" from \"reference\" where \"from_field_id\" in ('fldI2dkpZM5Ss7wumIg', 'fldluh9TE4mp56I7ELK') union select \"r\".\"from_field_id\", \"r\".\"to_field_id\" from \"reference\" as \"r\" inner join \"dep_graph\" as \"d\" on \"r\".\"from_field_id\" = \"d\".\"to_field_id\") select distinct \"dep_graph\".\"to_field_id\" as \"to_field_id\", \"f\".\"table_id\" as \"table_id\" from \"dep_graph\" inner join \"field\" as \"f\" on \"f\".\"id\" = \"dep_graph\".\"to_field_id\" where \"f\".\"deleted_time\" is null and (\"f\".\"is_lookup\" = true or \"f\".\"is_computed\" = true or \"f\".\"type\" = 'link' or \"f\".\"type\" = 'formula' or \"f\".\"type\" = 'rollup' or \"f\".\"type\" = 'conditionalRollup') and \"dep_graph\".\"to_field_id\" not in ('fldI2dkpZM5Ss7wumIg', 'fldluh9TE4mp56I7ELK')) as \"dep\" union select * from (select \"f\".\"id\" as \"to_field_id\", \"f\".\"table_id\" as \"table_id\" from \"field\" as \"f\" where \"f\".\"id\" in ('fldI2dkpZM5Ss7wumIg', 'fldluh9TE4mp56I7ELK') and \"f\".\"type\" = 'link' and \"f\".\"deleted_time\" is null) as \"link_self\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "6bd28758c54496f1",
+      "parentId": "55946168f6da5a02",
+      "name": "ComputedDependencyCollectorService.getFormulaFieldsWithoutDependencies",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193981000,
+      "durationUs": 1199,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "4fa476c4555f09b7",
+      "parentId": "6bd28758c54496f1",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193981000,
+      "durationUs": 1063,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "6abaa5adcba19477",
+      "parentId": "4fa476c4555f09b7",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193981759,
+      "durationUs": 753,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "bff9263dabb0b9bf",
+      "parentId": "6abaa5adcba19477",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193981796,
+      "durationUs": 701,
+      "tags": {
+        "db.query.text": "select \"f\".\"id\" as \"id\" from \"field\" as \"f\" left join \"reference\" as \"r\" on \"r\".\"to_field_id\" = \"f\".\"id\" where \"f\".\"table_id\" = 'tble1TnvYmfwd37lZiS' and \"f\".\"deleted_time\" is null and \"f\".\"type\" = 'formula' and (\"f\".\"is_lookup\" is null or \"f\".\"is_lookup\" = false) and COALESCE(f.has_error, false) = false and \"f\".\"id\" not in ('fldI2dkpZM5Ss7wumIg', 'fldluh9TE4mp56I7ELK') group by \"f\".\"id\" having COUNT(r.from_field_id) = 0",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "721b9168610fcbff",
+      "parentId": "194a07a80b7ff836",
+      "name": "LinkService.planDerivateByLink",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193982000,
+      "durationUs": 1237,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "LinkService.planDerivateByLink"
+      }
+    },
+    {
+      "id": "b9c86555a531d8fb",
+      "parentId": "721b9168610fcbff",
+      "name": "LinkService.planDerivateByLink",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193982000,
+      "durationUs": 1222,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "3080da582746bd65",
+      "parentId": "194a07a80b7ff836",
+      "name": "RecordModifySharedService.compressAndFilterChanges",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175193984000,
+      "durationUs": 13347,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordModifySharedService.compressAndFilterChanges"
+      }
+    },
+    {
+      "id": "0d99523456b214f8",
+      "parentId": "194a07a80b7ff836",
+      "name": "LinkService.commitForeignKeyChanges",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194013000,
+      "durationUs": 15,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "LinkService.commitForeignKeyChanges"
+      }
+    },
+    {
+      "id": "2e222aea67317c3f",
+      "parentId": "194a07a80b7ff836",
+      "name": "BatchService.updateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194013000,
+      "durationUs": 623081,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "BatchService.updateRecords"
+      }
+    },
+    {
+      "id": "908669b7e964f1b4",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194013000,
+      "durationUs": 11327,
+      "tags": {
+        "method": "findMany",
+        "model": "TableMeta",
+        "name": "TableMeta.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "e8e3b343a398aa58",
+      "parentId": "2e222aea67317c3f",
+      "name": "BatchService.updateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194013000,
+      "durationUs": 622888,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "b6fb5992172578fa",
+      "parentId": "908669b7e964f1b4",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194013793,
+      "durationUs": 9860,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "a72d760d433447e6",
+      "parentId": "b6fb5992172578fa",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194014502,
+      "durationUs": 6932,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\", \"public\".\"table_meta\".\"name\", \"public\".\"table_meta\".\"description\", \"public\".\"table_meta\".\"icon\", \"public\".\"table_meta\".\"db_table_name\", \"public\".\"table_meta\".\"db_view_name\", \"public\".\"table_meta\".\"search_index\", \"public\".\"table_meta\".\"search_index_policy\", \"public\".\"table_meta\".\"query_index_policy\", \"public\".\"table_meta\".\"provision_state\"::text, \"public\".\"table_meta\".\"actor_storage_version\", \"public\".\"table_meta\".\"version\", \"public\".\"table_meta\".\"order\", \"public\".\"table_meta\".\"created_time\", \"public\".\"table_meta\".\"last_modified_time\", \"public\".\"table_meta\".\"deleted_time\", \"public\".\"table_meta\".\"created_by\", \"public\".\"table_meta\".\"last_modified_by\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" IN ($1) AND \"public\".\"table_meta\".\"deleted_time\" IS NULL) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "0e3e33c7e7ffec34",
+      "parentId": "b6fb5992172578fa",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194021600,
+      "durationUs": 925,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"field\".\"id\", \"public\".\"field\".\"name\", \"public\".\"field\".\"description\", \"public\".\"field\".\"options\", \"public\".\"field\".\"meta\", \"public\".\"field\".\"ai_config\", \"public\".\"field\".\"type\", \"public\".\"field\".\"cell_value_type\", \"public\".\"field\".\"is_multiple_cell_value\", \"public\".\"field\".\"db_field_type\", \"public\".\"field\".\"db_field_name\", \"public\".\"field\".\"provision_state\"::text, \"public\".\"field\".\"not_null\", \"public\".\"field\".\"unique\", \"public\".\"field\".\"is_primary\", \"public\".\"field\".\"is_computed\", \"public\".\"field\".\"is_lookup\", \"public\".\"field\".\"is_conditional_lookup\", \"public\".\"field\".\"is_pending\", \"public\".\"field\".\"has_error\", \"public\".\"field\".\"needs_periodic_refresh\", \"public\".\"field\".\"refresh_cadence\", \"public\".\"field\".\"lookup_linked_field_id\", \"public\".\"field\".\"lookup_options\", \"public\".\"field\".\"table_id\", \"public\".\"field\".\"order\", \"public\".\"field\".\"version\", \"public\".\"field\".\"created_time\", \"public\".\"field\".\"last_modified_time\", \"public\".\"field\".\"deleted_time\", \"public\".\"field\".\"created_by\", \"public\".\"field\".\"last_modified_by\" FROM \"public\".\"field\" WHERE (\"public\".\"field\".\"deleted_time\" IS NULL AND \"public\".\"field\".\"table_id\" IN ($1)) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "172e3dd2008b5a03",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194030000,
+      "durationUs": 1496,
+      "tags": {
+        "method": "findMany",
+        "model": "TableMeta",
+        "name": "TableMeta.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "4ae0d0983e7527c7",
+      "parentId": "172e3dd2008b5a03",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194031010,
+      "durationUs": 1018,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "a9aa25bab1dab44c",
+      "parentId": "4ae0d0983e7527c7",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194031286,
+      "durationUs": 693,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"db_table_name\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" IN ($1) AND \"public\".\"table_meta\".\"deleted_time\" IS NULL) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "08a3cfae02357928",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194032000,
+      "durationUs": 1555,
+      "tags": {
+        "method": "findMany",
+        "model": "Field",
+        "name": "Field.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "4ccb436bc038a4e3",
+      "parentId": "08a3cfae02357928",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194032527,
+      "durationUs": 1207,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "c0d75a98ca977794",
+      "parentId": "4ccb436bc038a4e3",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194032828,
+      "durationUs": 798,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"field\".\"id\", \"public\".\"field\".\"name\", \"public\".\"field\".\"description\", \"public\".\"field\".\"options\", \"public\".\"field\".\"meta\", \"public\".\"field\".\"ai_config\", \"public\".\"field\".\"type\", \"public\".\"field\".\"cell_value_type\", \"public\".\"field\".\"is_multiple_cell_value\", \"public\".\"field\".\"db_field_type\", \"public\".\"field\".\"db_field_name\", \"public\".\"field\".\"provision_state\"::text, \"public\".\"field\".\"not_null\", \"public\".\"field\".\"unique\", \"public\".\"field\".\"is_primary\", \"public\".\"field\".\"is_computed\", \"public\".\"field\".\"is_lookup\", \"public\".\"field\".\"is_conditional_lookup\", \"public\".\"field\".\"is_pending\", \"public\".\"field\".\"has_error\", \"public\".\"field\".\"needs_periodic_refresh\", \"public\".\"field\".\"refresh_cadence\", \"public\".\"field\".\"lookup_linked_field_id\", \"public\".\"field\".\"lookup_options\", \"public\".\"field\".\"table_id\", \"public\".\"field\".\"order\", \"public\".\"field\".\"version\", \"public\".\"field\".\"created_time\", \"public\".\"field\".\"last_modified_time\", \"public\".\"field\".\"deleted_time\", \"public\".\"field\".\"created_by\", \"public\".\"field\".\"last_modified_by\" FROM \"public\".\"field\" WHERE (\"public\".\"field\".\"id\" IN ($1,$2) AND \"public\".\"field\".\"deleted_time\" IS NULL) OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "3041f0e7b2240d6f",
+      "parentId": "761d184e35f80c17",
+      "name": "RecordQueryService.getSnapshotBulk",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194034000,
+      "durationUs": 219453,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "761d184e35f80c17",
+      "parentId": "e8e3b343a398aa58",
+      "name": "RecordQueryService.getSnapshotBulk",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194034000,
+      "durationUs": 219765,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordQueryService.getSnapshotBulk"
+      }
+    },
+    {
+      "id": "dc2a6ebc367a80b0",
+      "parentId": "3041f0e7b2240d6f",
+      "name": "RecordQueryBuilderService.createRecordQueryBuilder",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194034000,
+      "durationUs": 580,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordQueryBuilderService.createRecordQueryBuilder"
+      }
+    },
+    {
+      "id": "fbc8963dcb87d1d9",
+      "parentId": "3041f0e7b2240d6f",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194037000,
+      "durationUs": 126699,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "39f5e4c4dc95e4b8",
+      "parentId": "3041f0e7b2240d6f",
+      "name": "MetaAncestryCache.get",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194037000,
+      "durationUs": 31,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.cache.enabled": "true",
+        "teable.cache.hit": "true",
+        "teable.meta.model": "table",
+        "teable.meta.operation": "findUnique",
+        "teable.meta.resource_id": "tble1TnvYmfwd37lZiS"
+      }
+    },
+    {
+      "id": "0a544fd6ee03dd5c",
+      "parentId": "fbc8963dcb87d1d9",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194037569,
+      "durationUs": 103411,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "312eafaaee028a62",
+      "parentId": "0a544fd6ee03dd5c",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194037810,
+      "durationUs": 84304,
+      "tags": {
+        "db.query.text": "select \"t_tble1TnvYmfwd37lZiS\".\"__id\", \"t_tble1TnvYmfwd37lZiS\".\"__version\", \"t_tble1TnvYmfwd37lZiS\".\"__auto_number\", \"t_tble1TnvYmfwd37lZiS\".\"__created_time\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_time\", \"t_tble1TnvYmfwd37lZiS\".\"__created_by\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_by\", \"t_tble1TnvYmfwd37lZiS\".\"__created_by_actor_type\" as \"__created_by_actor_type\", \"t_tble1TnvYmfwd37lZiS\".\"__created_by_actor_id\" as \"__created_by_actor_id\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_by_actor_type\" as \"__last_modified_by_actor_type\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_by_actor_id\" as \"__last_modified_by_actor_id\", \"t_tble1TnvYmfwd37lZiS\".\"Title\" as \"Title\", \"t_tble1TnvYmfwd37lZiS\".\"Description\" as \"Description\", \"t_tble1TnvYmfwd37lZiS\".\"Status\" as \"Status\", \"t_tble1TnvYmfwd37lZiS\".\"Priority\" as \"Priority\", \"t_tble1TnvYmfwd37lZiS\".\"Tags\" as \"Tags\", \"t_tble1TnvYmfwd37lZiS\".\"Amount\" as \"Amount\", \"t_tble1TnvYmfwd37lZiS\".\"Quantity\" as \"Quantity\", \"t_tble1TnvYmfwd37lZiS\".\"Start_Date\" as \"Start_Date\", \"t_tble1TnvYmfwd37lZiS\".\"Due_Date\" as \"Due_Date\", \"t_tble1TnvYmfwd37lZiS\".\"Active\" as \"Active\", \"t_tble1TnvYmfwd37lZiS\".\"Score\" as \"Score\", \"t_tble1TnvYmfwd37lZiS\".\"Owner_Text\" as \"Owner_Text\", \"t_tble1TnvYmfwd37lZiS\".\"Notes\" as \"Notes\", \"t_tble1TnvYmfwd37lZiS\".\"Category\" as \"Category\", \"t_tble1TnvYmfwd37lZiS\".\"Labels\" as \"Labels\", \"t_tble1TnvYmfwd37lZiS\".\"External_ID\" as \"External_ID\", \"t_tble1TnvYmfwd37lZiS\".\"Source\" as \"Source\", \"t_tble1TnvYmfwd37lZiS\".\"Percent\" as \"Percent\", \"t_tble1TnvYmfwd37lZiS\".\"Approved\" as \"Approved\", \"t_tble1TnvYmfwd37lZiS\".\"Comment\" as \"Comment\" from \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" as \"t_tble1TnvYmfwd37lZiS\" where \"__id\" in ('receSfPcTkVHq7rWsRF', 'recRN2PhBcYkrR6POMX', 'recFHMPs4LMVLqV9Kve', 'reciIb6fza3AvtGIfJm', 'recHxe8RDMRRD7DPNtm', 'recCX44d62jnfT0ISjr', 'recZgpPyQtfGUrIZNiS', 'recMEzIlyYqsHBvmfP9', 'rec25PeTUIhiWM9BZg1', 'recRkWMESJLgISz6UNO', 'recMPNNUYCfru4q9gYg', 'recHiY0EMcdm8U2bYsw', 'recMLbirvLjupTM8Ogi', 'recPg8H0H8116sHjKb8', 'recXHhr71tTMaRq5jS4…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "2b95b7feb91fd21b",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194259000,
+      "durationUs": 8150,
+      "tags": {
+        "method": "findUnique",
+        "model": "TableMeta",
+        "name": "TableMeta.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "509854900ade48ab",
+      "parentId": "2b95b7feb91fd21b",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194259709,
+      "durationUs": 7647,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "c548cb3e55e91134",
+      "parentId": "509854900ade48ab",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194259994,
+      "durationUs": 6721,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "22372ba66dac99ba",
+      "parentId": "509854900ade48ab",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194266760,
+      "durationUs": 534,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"base\".\"id\", \"public\".\"base\".\"space_id\" FROM \"public\".\"base\" WHERE \"public\".\"base\".\"id\" IN ($1) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "c363b8dbebee2040",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194267000,
+      "durationUs": 1190,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "e2aaf78cab18c2dc",
+      "parentId": "c363b8dbebee2040",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194267882,
+      "durationUs": 849,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "e007571d37ce505a",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194268000,
+      "durationUs": 1037,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "aa95adc6f010d7e3",
+      "parentId": "e2aaf78cab18c2dc",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194268150,
+      "durationUs": 548,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"space_id\", \"public\".\"space_data_db_binding\".\"data_db_connection_id\", \"public\".\"space_data_db_binding\".\"mode\"::text, \"public\".\"space_data_db_binding\".\"state\"::text, \"public\".\"space_data_db_binding\".\"created_by\", \"public\".\"space_data_db_binding\".\"created_time\", \"public\".\"space_data_db_binding\".\"last_modified_time\", \"public\".\"space_data_db_binding\".\"last_history_flushed_at\", \"public\".\"space_data_db_binding\".\"last_removal_flushed_at\" FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "cb329813b4358249",
+      "parentId": "e007571d37ce505a",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194269110,
+      "durationUs": 719,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "0806bb9584ce9e56",
+      "parentId": "cb329813b4358249",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194269205,
+      "durationUs": 604,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"mode\"::text FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "fc01dc0e78fa3b46",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194270000,
+      "durationUs": 9954,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ff6ace1fd9a25ebf",
+      "parentId": "fc01dc0e78fa3b46",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194270712,
+      "durationUs": 8808,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "b30cef2b1e2102e9",
+      "parentId": "ff6ace1fd9a25ebf",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194270792,
+      "durationUs": 8147,
+      "tags": {
+        "db.query.text": "select \"__id\", \"__version\", \"__last_modified_time\", \"__last_modified_by\" from \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" where \"__id\" in ('receSfPcTkVHq7rWsRF', 'recRN2PhBcYkrR6POMX', 'recFHMPs4LMVLqV9Kve', 'reciIb6fza3AvtGIfJm', 'recHxe8RDMRRD7DPNtm', 'recCX44d62jnfT0ISjr', 'recZgpPyQtfGUrIZNiS', 'recMEzIlyYqsHBvmfP9', 'rec25PeTUIhiWM9BZg1', 'recRkWMESJLgISz6UNO', 'recMPNNUYCfru4q9gYg', 'recHiY0EMcdm8U2bYsw', 'recMLbirvLjupTM8Ogi', 'recPg8H0H8116sHjKb8', 'recXHhr71tTMaRq5jS4', 'recBouFpQQZEZKxMd0I', 'recMei6ElHsfJYTeOat', 'recWn1h9joCqiUccwfD', 'rec9HjLQYUOOHM7Qpqe', 'rec2WDiEzQ4aXvhsf6R', 'recsS2hIvCkT22xwB4v', 'reciVcqwUe78pEXhqMk', 'rec2fkwtyaD9RNZUbOD', 'receNIyZNNRk2c2gjBi', 'recMPjHZo71gzUaPbsX', 'recqff45tqJAgzWLxS9', 'rec2z7D6FPXiow0mMRW', 'recHeM7VhCdwPVcn0bt', 'recdyYo1w8TzEqDlket', 'recUX3g1HUt8ZWb16xh', 'rec9xsK968H9AyA8xlP', 'recii9HuaqsNHHnvuHZ', 'recbtI80pPdt4TOfu4c', 'recJ4dcj2nMEcj3LlRJ', 'rec0ApQ5EP17K6LwSBS', 'recwaQC1fBlQIlbQ7Rv', 'recL0He2OUHG4FN2tJf', 'recFLrGm5BnPj8NRKoM', 'reclevjWBTbAsfId3uu', 'rec1V2LJJO20LqA618D', 'rectvasKXsUtYGbYidQ', 'recNsMYNVciRcRuxrEu', 'rec5M9rHGU8tIffwEJO', 'recssyzn3NtOg00J7HO', 'recvSncfCgATmkQqOcy', 'recipMzVAwKw7Ruot0Z', 'rec2R34YPcHyyXxbBUL', 'receE6WeMKI9Wx4LrK6', 'recL2zkXyeJS4vrDx1v', 'recc7F5dP0PTWHSZzJ9', 'recpr69spU1gkFqk7mn', 'rec5JyfmScJ4C7RVQgr', 'rec6cp5JE2Q5oE1fGF5', 'reckL2ybY2BMCbFsg3H', 'recIfKtLIqUBxyLkRks', 'recBH9jNf0M9Kmij6H0', 'reclpMj1M2kM9N8BR4v', 'recroKNPMI8BPiO5Fui', 'recxs7NdSoTBHs532Nd', 'recwxrr2uVFreX511ZI', 'recBrT4a0TUXkbSF9vr', 'recOwFJvo42aEUzbo6R', 'recPXAMGWLPV75Lsc0T', 'recIBkBKiTA9VTs1izN', 'rec3z9qyQda3b7Eyv79', 'recoSCXWNePfvOO2kqO', 'recaUMV1vlkDXSdWjsT', 'recHw7ZuVm1B8ZSpmW6', 'recgbSGXdjJJTiUAXpR', 'recNg3ysyGxBqwJAfjC', 'rec3BBoegFgyupVZdlG', 'recolxCrsuwhRzsrKPB', 'rects9951l6TN4DQ0z9', 'recwX1LLh5w6l1MNWBC', 'rechJl7neqAsZg6qYbn', 'recMvJuk33dQV1gm14B', 'rec7NvpFgte30kutkIy', 'recEeWjvySm4t16SSyT', 'recDlsa5ioiGWHyAoly', 'recUuepCCt0MkXDfJxG', 'recMHuMHiDvVGfMFOsB', 'recUylXWIuc65t0cvNl', 'recBC4s…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "0539de74449e5229",
+      "parentId": "e8e3b343a398aa58",
+      "name": "BatchService.executeUpdateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194282000,
+      "durationUs": 42037,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "77daf26c18fa8657",
+      "parentId": "0539de74449e5229",
+      "name": "BatchService.batchUpdateDB",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194285000,
+      "durationUs": 39577,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "BatchService.batchUpdateDB"
+      }
+    },
+    {
+      "id": "9231be20bfcf253c",
+      "parentId": "77daf26c18fa8657",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194287000,
+      "durationUs": 10702,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "885023ba70252eec",
+      "parentId": "9231be20bfcf253c",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194287357,
+      "durationUs": 10299,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "58a54d4125a0901a",
+      "parentId": "885023ba70252eec",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194287403,
+      "durationUs": 10224,
+      "tags": {
+        "db.query.text": "create temporary table \"temp_ptgtszcqlz\" (\"__id\" varchar(255), \"Start_Date\" timestamptz, \"Due_Date\" timestamptz, \"__version\" integer, constraint \"temp_ptgtszcqlz_pkey\" primary key (\"__id\"))",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "2ae3ee4a30ea9257",
+      "parentId": "77daf26c18fa8657",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194297000,
+      "durationUs": 7962,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "d17a66e88f1cd94a",
+      "parentId": "2ae3ee4a30ea9257",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194298365,
+      "durationUs": 7060,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "a23517f857c85af5",
+      "parentId": "d17a66e88f1cd94a",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194298560,
+      "durationUs": 6848,
+      "tags": {
+        "db.query.text": "insert into \"temp_ptgtszcqlz\" (\"Due_Date\", \"Start_Date\", \"__id\", \"__version\") values ('2026-01-09T00:00:00.000Z', '2026-01-02T00:00:00.000Z', 'receSfPcTkVHq7rWsRF', 9), ('2026-01-10T00:00:00.000Z', '2026-01-03T00:00:00.000Z', 'recRN2PhBcYkrR6POMX', 9), ('2026-01-11T00:00:00.000Z', '2026-01-04T00:00:00.000Z', 'recFHMPs4LMVLqV9Kve', 9), ('2026-01-12T00:00:00.000Z', '2026-01-05T00:00:00.000Z', 'reciIb6fza3AvtGIfJm', 9), ('2026-01-13T00:00:00.000Z', '2026-01-06T00:00:00.000Z', 'recHxe8RDMRRD7DPNtm', 9), ('2026-01-14T00:00:00.000Z', '2026-01-07T00:00:00.000Z', 'recCX44d62jnfT0ISjr', 9), ('2026-01-15T00:00:00.000Z', '2026-01-08T00:00:00.000Z', 'recZgpPyQtfGUrIZNiS', 9), ('2026-01-16T00:00:00.000Z', '2026-01-09T00:00:00.000Z', 'recMEzIlyYqsHBvmfP9', 9), ('2026-01-17T00:00:00.000Z', '2026-01-10T00:00:00.000Z', 'rec25PeTUIhiWM9BZg1', 9), ('2026-01-18T00:00:00.000Z', '2026-01-11T00:00:00.000Z', 'recRkWMESJLgISz6UNO', 9), ('2026-01-19T00:00:00.000Z', '2026-01-12T00:00:00.000Z', 'recMPNNUYCfru4q9gYg', 9), ('2026-01-20T00:00:00.000Z', '2026-01-13T00:00:00.000Z', 'recHiY0EMcdm8U2bYsw', 9), ('2026-01-21T00:00:00.000Z', '2026-01-14T00:00:00.000Z', 'recMLbirvLjupTM8Ogi', 9), ('2026-01-22T00:00:00.000Z', '2026-01-15T00:00:00.000Z', 'recPg8H0H8116sHjKb8', 9), ('2026-01-23T00:00:00.000Z', '2026-01-16T00:00:00.000Z', 'recXHhr71tTMaRq5jS4', 9), ('2026-01-24T00:00:00.000Z', '2026-01-17T00:00:00.000Z', 'recBouFpQQZEZKxMd0I', 9), ('2026-01-25T00:00:00.000Z', '2026-01-18T00:00:00.000Z', 'recMei6ElHsfJYTeOat', 9), ('2026-01-26T00:00:00.000Z', '2026-01-19T00:00:00.000Z', 'recWn1h9joCqiUccwfD', 9), ('2026-01-27T00:00:00.000Z', '2026-01-20T00:00:00.000Z', 'rec9HjLQYUOOHM7Qpqe', 9), ('2026-01-28T00:00:00.000Z', '2026-01-21T00:00:00.000Z', 'rec2WDiEzQ4aXvhsf6R', 9), ('2026-01-29T00:00:00.000Z', '2026-01-22T00:00:00.000Z', 'recsS2hIvCkT22xwB4v', 9), ('2026-01-30T00:00:00.000Z', '2026-01-23T00:00:00.000Z', 'reciVcqwUe78pEXhqMk', 9), ('2026-01-31T00:00:00.000Z', '2026-01-24T00:00:00.000Z', 'rec2fkwtyaD9RNZUbOD', 9), ('2026-02-01T00:00:00.000Z', '2…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "4bf76fd3fd5eb138",
+      "parentId": "77daf26c18fa8657",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194306000,
+      "durationUs": 17710,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "10a6ba03b9a0bb79",
+      "parentId": "4bf76fd3fd5eb138",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194306161,
+      "durationUs": 17333,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "fb453aa4e895a754",
+      "parentId": "10a6ba03b9a0bb79",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194306201,
+      "durationUs": 17278,
+      "tags": {
+        "db.query.text": "update \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" set \"Start_Date\" = \"temp_ptgtszcqlz\".\"Start_Date\", \"Due_Date\" = \"temp_ptgtszcqlz\".\"Due_Date\", \"__version\" = \"temp_ptgtszcqlz\".\"__version\" from \"temp_ptgtszcqlz\" where \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\".\"__id\" = \"temp_ptgtszcqlz\".\"__id\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "38ca2e2f13fe7477",
+      "parentId": "77daf26c18fa8657",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194323000,
+      "durationUs": 896,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "9c03810dcbb312f9",
+      "parentId": "38ca2e2f13fe7477",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194323898,
+      "durationUs": 616,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "1653f083ea3e066f",
+      "parentId": "9c03810dcbb312f9",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194323933,
+      "durationUs": 569,
+      "tags": {
+        "db.query.text": "drop table \"temp_ptgtszcqlz\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "2e5ab2103c0bf88c",
+      "parentId": "e8e3b343a398aa58",
+      "name": "RawOpStagingService.saveRawOps",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194324000,
+      "durationUs": 1649,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "cbb3f1b39543a0c5",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194342000,
+      "durationUs": 1898,
+      "tags": {
+        "method": "findUnique",
+        "model": "TableMeta",
+        "name": "TableMeta.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "d5a310229366a123",
+      "parentId": "cbb3f1b39543a0c5",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194342993,
+      "durationUs": 1513,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "4605e0017358154c",
+      "parentId": "d5a310229366a123",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194343245,
+      "durationUs": 665,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "2f650ed1563db5c7",
+      "parentId": "d5a310229366a123",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194343960,
+      "durationUs": 494,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"base\".\"id\", \"public\".\"base\".\"space_id\" FROM \"public\".\"base\" WHERE \"public\".\"base\".\"id\" IN ($1) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "11f05be219e2e2e5",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194344000,
+      "durationUs": 1063,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "a321b55cb4ba7522",
+      "parentId": "11f05be219e2e2e5",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194344925,
+      "durationUs": 774,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "e32ca48e63d06fb8",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194345000,
+      "durationUs": 1004,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "2fb0827061459ff4",
+      "parentId": "a321b55cb4ba7522",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194345143,
+      "durationUs": 529,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"space_id\", \"public\".\"space_data_db_binding\".\"data_db_connection_id\", \"public\".\"space_data_db_binding\".\"mode\"::text, \"public\".\"space_data_db_binding\".\"state\"::text, \"public\".\"space_data_db_binding\".\"created_by\", \"public\".\"space_data_db_binding\".\"created_time\", \"public\".\"space_data_db_binding\".\"last_modified_time\", \"public\".\"space_data_db_binding\".\"last_history_flushed_at\", \"public\".\"space_data_db_binding\".\"last_removal_flushed_at\" FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "7c60139230e56e1c",
+      "parentId": "e32ca48e63d06fb8",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194346042,
+      "durationUs": 722,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "bfd0e555272bc697",
+      "parentId": "7c60139230e56e1c",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194346173,
+      "durationUs": 569,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"mode\"::text FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "0c534e22997c18ab",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194347000,
+      "durationUs": 9531,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "44573a187be82298",
+      "parentId": "0c534e22997c18ab",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194347601,
+      "durationUs": 8418,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "9e916f42204c218a",
+      "parentId": "44573a187be82298",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194347672,
+      "durationUs": 7864,
+      "tags": {
+        "db.query.text": "select \"__id\", \"__version\", \"__last_modified_time\", \"__last_modified_by\" from \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" where \"__id\" in ('recXG3nrKXehRQwFAAI', 'recgs2fVe51QbrOyEMg', 'rec2LVskGa9X1VjHMkT', 'recoVX0PdhQYTPXjhsM', 'recngv8m2yCtLP1HBBF', 'recNfagL3KRz8yzfSEl', 'rec9zlQDUtkLc8cHaeI', 'rechiDsLlvjAmiKS3Hz', 'rec7U3196siYQPbh9I5', 'recz3eo733XiqLEAm9E', 'rec9dgdwNxyMrSWxgDv', 'recjeeVclZpXlR7XPdq', 'recf1ZlfYs9f2NBq4Wv', 'recNA363r2IhkLluXIv', 'rec6D2GIt7nUzKyY2An', 'recwIbqsVO5FxCmm0qd', 'recmsffN5nvbidqUDEe', 'recIIjUfMBOz380rt60', 'recpRdEKS3HEmfhQbF5', 'reccktHzT27SDOtlKzF', 'recC1qAmOvahJMg6Zdt', 'receiTwpD4vxrBz5ajI', 'recTjoWDzC8Pice5COh', 'recSLPqfn87igNgguZo', 'recnJp6nDgUf3mLVk9L', 'recduwnB4SlcpZXlUyA', 'recl97ZtPLvqQ9V2jFN', 'recQ00MHF7AF6ut0QOf', 'rec08rQaRzMgPXe24Iz', 'recHRNmEvieaL9UYl1y', 'reczRisPQH5XX3qUOnF', 'rec1us7SJ80s6Jl3fSE', 'recLHeqQ6x2P521VLd1', 'rectWiJrSFiPoDQ7xQb', 'recFUIk9iPwoAU1ftVY', 'recYKsxT0Y7BN52lVtA', 'recIPl6jI630Mn6OLyX', 'rec6fdHPO1p496FBxiH', 'rec6BAhhg3arW15t0vi', 'recOut3v2BVesqIkGUd', 'receTsONzeN2nNqxlui', 'recEXGCjGT9daMRBR3i', 'recsFZCe4jPiS4ftql5', 'recrpQE6hzI2cpSEJmy', 'recGP1b0KL1INgLpaDa', 'recWT6vsWlPsdfHuTW3', 'recP5wmKCdLePEpF3Ox', 'recrJ4a9M79YviMQyFQ', 'recHPbMS2sMb6QkW4RG', 'recxFAiyq568rHzSXTJ', 'rec4WqYyh2FAYzRjuW4', 'recS64zX1b4DZvY29Gm', 'rechHzZbnNzJB0pBRPA', 'rec1BTiPXlpae7lOKAO', 'rec61MBrn2Z7L816qpm', 'recAMiyGWzQjtIXn9cp', 'recunR2jWod9QZ677cR', 'recNDuZ3wTVUF3OqHFM', 'recIeS3gzCsyxMmnNcX', 'recsI6cSCDEnxT7JBzd', 'reco9Mj7rJ2JOKxjRZU', 'recCpNQSGW6Nw40Tdh4', 'recTKv7lFQWI7x4nJNw', 'recZzbIZ39Z4evYwUqA', 'recXBTBrDAWy9XPtn4V', 'reccMBmdE9rUBi3E5ul', 'rec440COfbNFjYUvy9S', 'reckvWLozMRmOlTPNQK', 'recmOTaAFQkNrjX7Aj6', 'recUREjzXSd7P72vvgv', 'recCALLxDOapQtYpt5n', 'reczmOxJK63vWf5htOs', 'recdBNRD61QipWXsNAm', 'recnilnpsTWP7VBlfNg', 'recPjwK12bfkz2ojRNZ', 'recPVvsfaouUjwWfjZH', 'recT1DWVuYvryJwSFgD', 'recUwNtmVy5fNMR9zll', 'recZH01QRw0jOAssukb', 'recQjlyEHrtPeoRP8Se', 'reco7NrRRMC0WkD4vIO', 'recSKSdYTIE34hJwnDO', 'recRvtR…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "acf214336b4c23ad",
+      "parentId": "e8e3b343a398aa58",
+      "name": "BatchService.executeUpdateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194359000,
+      "durationUs": 32000,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "47383f01e574fb92",
+      "parentId": "acf214336b4c23ad",
+      "name": "BatchService.batchUpdateDB",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194361000,
+      "durationUs": 30034,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "BatchService.batchUpdateDB"
+      }
+    },
+    {
+      "id": "93380b1a30c3b155",
+      "parentId": "47383f01e574fb92",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194363000,
+      "durationUs": 1297,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "0a98f33bbff3bf5b",
+      "parentId": "93380b1a30c3b155",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194363228,
+      "durationUs": 995,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "5eeb19d7a84d9e92",
+      "parentId": "0a98f33bbff3bf5b",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194363260,
+      "durationUs": 950,
+      "tags": {
+        "db.query.text": "create temporary table \"temp_rsuvbnpibo\" (\"__id\" varchar(255), \"Start_Date\" timestamptz, \"Due_Date\" timestamptz, \"__version\" integer, constraint \"temp_rsuvbnpibo_pkey\" primary key (\"__id\"))",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "05c2db3a36c157fb",
+      "parentId": "47383f01e574fb92",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194364000,
+      "durationUs": 8127,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "0c80aa80a3a652a9",
+      "parentId": "05c2db3a36c157fb",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194364727,
+      "durationUs": 7243,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "851502544ea0bcd0",
+      "parentId": "0c80aa80a3a652a9",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194364897,
+      "durationUs": 7061,
+      "tags": {
+        "db.query.text": "insert into \"temp_rsuvbnpibo\" (\"Due_Date\", \"Start_Date\", \"__id\", \"__version\") values ('2026-10-06T00:00:00.000Z', '2026-09-29T00:00:00.000Z', 'recXG3nrKXehRQwFAAI', 9), ('2026-10-07T00:00:00.000Z', '2026-09-30T00:00:00.000Z', 'recgs2fVe51QbrOyEMg', 9), ('2026-10-08T00:00:00.000Z', '2026-10-01T00:00:00.000Z', 'rec2LVskGa9X1VjHMkT', 9), ('2026-10-09T00:00:00.000Z', '2026-10-02T00:00:00.000Z', 'recoVX0PdhQYTPXjhsM', 9), ('2026-10-10T00:00:00.000Z', '2026-10-03T00:00:00.000Z', 'recngv8m2yCtLP1HBBF', 9), ('2026-10-11T00:00:00.000Z', '2026-10-04T00:00:00.000Z', 'recNfagL3KRz8yzfSEl', 9), ('2026-10-12T00:00:00.000Z', '2026-10-05T00:00:00.000Z', 'rec9zlQDUtkLc8cHaeI', 9), ('2026-10-13T00:00:00.000Z', '2026-10-06T00:00:00.000Z', 'rechiDsLlvjAmiKS3Hz', 9), ('2026-10-14T00:00:00.000Z', '2026-10-07T00:00:00.000Z', 'rec7U3196siYQPbh9I5', 9), ('2026-10-15T00:00:00.000Z', '2026-10-08T00:00:00.000Z', 'recz3eo733XiqLEAm9E', 9), ('2026-10-16T00:00:00.000Z', '2026-10-09T00:00:00.000Z', 'rec9dgdwNxyMrSWxgDv', 9), ('2026-10-17T00:00:00.000Z', '2026-10-10T00:00:00.000Z', 'recjeeVclZpXlR7XPdq', 9), ('2026-10-18T00:00:00.000Z', '2026-10-11T00:00:00.000Z', 'recf1ZlfYs9f2NBq4Wv', 9), ('2026-10-19T00:00:00.000Z', '2026-10-12T00:00:00.000Z', 'recNA363r2IhkLluXIv', 9), ('2026-10-20T00:00:00.000Z', '2026-10-13T00:00:00.000Z', 'rec6D2GIt7nUzKyY2An', 9), ('2026-10-21T00:00:00.000Z', '2026-10-14T00:00:00.000Z', 'recwIbqsVO5FxCmm0qd', 9), ('2026-10-22T00:00:00.000Z', '2026-10-15T00:00:00.000Z', 'recmsffN5nvbidqUDEe', 9), ('2026-10-23T00:00:00.000Z', '2026-10-16T00:00:00.000Z', 'recIIjUfMBOz380rt60', 9), ('2026-10-24T00:00:00.000Z', '2026-10-17T00:00:00.000Z', 'recpRdEKS3HEmfhQbF5', 9), ('2026-10-25T00:00:00.000Z', '2026-10-18T00:00:00.000Z', 'reccktHzT27SDOtlKzF', 9), ('2026-10-26T00:00:00.000Z', '2026-10-19T00:00:00.000Z', 'recC1qAmOvahJMg6Zdt', 9), ('2026-10-27T00:00:00.000Z', '2026-10-20T00:00:00.000Z', 'receiTwpD4vxrBz5ajI', 9), ('2026-10-28T00:00:00.000Z', '2026-10-21T00:00:00.000Z', 'recTjoWDzC8Pice5COh', 9), ('2026-10-29T00:00:00.000Z', '2…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "eeaf3f31529a9bb9",
+      "parentId": "47383f01e574fb92",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194372000,
+      "durationUs": 17531,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "8e354241cedf77d6",
+      "parentId": "eeaf3f31529a9bb9",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194372711,
+      "durationUs": 17184,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "73e6ac664b5431ec",
+      "parentId": "8e354241cedf77d6",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194372747,
+      "durationUs": 17135,
+      "tags": {
+        "db.query.text": "update \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" set \"Start_Date\" = \"temp_rsuvbnpibo\".\"Start_Date\", \"Due_Date\" = \"temp_rsuvbnpibo\".\"Due_Date\", \"__version\" = \"temp_rsuvbnpibo\".\"__version\" from \"temp_rsuvbnpibo\" where \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\".\"__id\" = \"temp_rsuvbnpibo\".\"__id\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "4c7825b746e1d9de",
+      "parentId": "47383f01e574fb92",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194390000,
+      "durationUs": 958,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "29fc6be71bcde677",
+      "parentId": "4c7825b746e1d9de",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194390325,
+      "durationUs": 633,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "3c34681cfc1ed7b7",
+      "parentId": "29fc6be71bcde677",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194390355,
+      "durationUs": 591,
+      "tags": {
+        "db.query.text": "drop table \"temp_rsuvbnpibo\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "1f26c0298112551d",
+      "parentId": "e8e3b343a398aa58",
+      "name": "RawOpStagingService.saveRawOps",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194391000,
+      "durationUs": 1706,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "3d26ad4664574bb0",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194409000,
+      "durationUs": 1842,
+      "tags": {
+        "method": "findUnique",
+        "model": "TableMeta",
+        "name": "TableMeta.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "6ea43b5e810dbd1b",
+      "parentId": "3d26ad4664574bb0",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194409983,
+      "durationUs": 1465,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "f61d66336bba3a39",
+      "parentId": "6ea43b5e810dbd1b",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194410222,
+      "durationUs": 666,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "c09bd53d4f96f551",
+      "parentId": "6ea43b5e810dbd1b",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194410929,
+      "durationUs": 469,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"base\".\"id\", \"public\".\"base\".\"space_id\" FROM \"public\".\"base\" WHERE \"public\".\"base\".\"id\" IN ($1) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "73f81e0d4262a1c5",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194411000,
+      "durationUs": 1096,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "994afec284a8ae91",
+      "parentId": "73f81e0d4262a1c5",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194411851,
+      "durationUs": 822,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ae6fca5526e0411d",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194412000,
+      "durationUs": 968,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "aa32436ffbbf97aa",
+      "parentId": "994afec284a8ae91",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194412108,
+      "durationUs": 532,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"space_id\", \"public\".\"space_data_db_binding\".\"data_db_connection_id\", \"public\".\"space_data_db_binding\".\"mode\"::text, \"public\".\"space_data_db_binding\".\"state\"::text, \"public\".\"space_data_db_binding\".\"created_by\", \"public\".\"space_data_db_binding\".\"created_time\", \"public\".\"space_data_db_binding\".\"last_modified_time\", \"public\".\"space_data_db_binding\".\"last_history_flushed_at\", \"public\".\"space_data_db_binding\".\"last_removal_flushed_at\" FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "2e3692ce0aec5785",
+      "parentId": "ae6fca5526e0411d",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194413003,
+      "durationUs": 695,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "4782f30f89d5e72c",
+      "parentId": "2e3692ce0aec5785",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194413118,
+      "durationUs": 561,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"mode\"::text FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "ba970c23d76b3958",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194414000,
+      "durationUs": 14861,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "7b7a3ddd6c80e7b4",
+      "parentId": "ba970c23d76b3958",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194414531,
+      "durationUs": 13686,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "26dc4062e12b7156",
+      "parentId": "7b7a3ddd6c80e7b4",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194414601,
+      "durationUs": 13137,
+      "tags": {
+        "db.query.text": "select \"__id\", \"__version\", \"__last_modified_time\", \"__last_modified_by\" from \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" where \"__id\" in ('rec8EAjxkcgbcUhn5tz', 'recDaU2YoMwe8eF3LlF', 'reczEq9dlDfaAYEjl5r', 'recSWQc0CSKXJiQYXHd', 'recliMFNZzxUV6HxGol', 'rec4Q7RvGjLtALesbyi', 'rec0UDu0gGTatbdvGdK', 'recUqcFlr4GdSR8uD9s', 'recjDEbZvhjTMTnxKZG', 'recuDhI8skUdadksT0v', 'recvZhC8qwMjzeOf3HQ', 'recqPVE84WOD5U3QyjP', 'rec7cnmRiiox7a9dIkX', 'recj4hJClLI6b5JCC5d', 'rec9Ku2dOKO6VVW8hYB', 'recjPLv5T4Zkc4OA8GK', 'recDin5Axr26T5cykRN', 'recZl6xCkV0ck5eJAvE', 'reci1fGR97WLWTx3UrT', 'recaQVoE34WiUysc9a4', 'recvJLx4QIKzKs8fxLk', 'recIfF18Ysf95ZUniwj', 'rechre4Vl8tSiaOGBM5', 'rec5iVAzTSEzs4WMsAv', 'recK72OxXZVFIzZiLbR', 'recwJ3V9C2dfyZIDk90', 'recYrXOhstc4OcUAuwp', 'recaJR56elseCGNqv7G', 'recP3Ar2RZjHmviAPtG', 'rec0eOuuS2KWFJ7rMAS', 'recYGYC6vzNctxwxNU0', 'recKDjXKJCkOnmDAgm0', 'rec8lIVFBdC8AmEc7Kj', 'reczEReYXTfvGI7XqT6', 'recrvZ6K7Y7eoHm7AKn', 'recONpXHhESGWq5xU9F', 'recmJgBjDQUSWXK0dwK', 'recHfdknMma4ZxG7BBG', 'recvy6BWpJm2WUGsP6I', 'recqgE2i62zRaYGwelF', 'rec5U82kRJnNInCO68p', 'reck01oBkiY4g5ofD7d', 'recshzS0pLEmF0DrZVS', 'recwsggODzQFVrcDO6A', 'recd3FqP7t23fc95mv5', 'recum8qrLKIvJ2RDlfD', 'rec0RnXdyrgXBB7CZeH', 'reck8IxCJdmUszaTqnS', 'recKfbq27x7iHQx1TdV', 'recrWcbSod3u7yE7MHs', 'recFEXQF97QKRMH0LvR', 'recL2JT9sJx9NsyU2ad', 'recbfQavZFR575nhx4p', 'recxowSstaJDG2aVgjw', 'reco2PJzaAia3MCyPtM', 'reclTsDJ2c6EOATgUtD', 'recom5qSC2KztOOs0VS', 'recrbdLpdL9Gw37oPYy', 'recaYJgHrkLQ361OKYr', 'recYPX4sSOYDz7Cn02z', 'recC2y3V1RwPKNh1Bri', 'rec4b0PPHqaROcpWTPc', 'reclidQFOWQt4Jc6OCb', 'recHeLD2CRJ2eh0uUqe', 'recMdPaNIrhyOwRDKWw', 'rechr7TWZLTRCOH6XjM', 'recw3LRadPVJb8Gok1d', 'rec5ysceVml6xFyoG0H', 'recS3KDWbdIsTKQmPcQ', 'recFHs02J9i3e4R0BOF', 'recbu08ss2XOvbjbG30', 'recTjrkYuzmbTaeKE4T', 'recY1fA3NaYYCDujPA2', 'recpucMRHq5M9qeW73N', 'recquvMYTXiKD5yVuP9', 'recgzyyRDmGEll95hU9', 'recZqamrttlO1JPSooA', 'rec4bSP7GfeHoet2WEj', 'recE46sTyzhV17hYiA1', 'reckTwxBZQBghRfpQga', 'recHtAM9AeobCSezQVr', 'recJ7HWs6A2UNonCnwH', 'reco2IQ…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "1a6a545b35708556",
+      "parentId": "e8e3b343a398aa58",
+      "name": "BatchService.executeUpdateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194431000,
+      "durationUs": 29111,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "0db7164558ab0cc0",
+      "parentId": "1a6a545b35708556",
+      "name": "BatchService.batchUpdateDB",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194433000,
+      "durationUs": 27098,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "BatchService.batchUpdateDB"
+      }
+    },
+    {
+      "id": "01a71de61457fe85",
+      "parentId": "0db7164558ab0cc0",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194435000,
+      "durationUs": 1507,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "9bba0573e674cfa9",
+      "parentId": "01a71de61457fe85",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194435349,
+      "durationUs": 1169,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "0e6cb0e71f4149ee",
+      "parentId": "9bba0573e674cfa9",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194435406,
+      "durationUs": 1098,
+      "tags": {
+        "db.query.text": "create temporary table \"temp_cpyrhzrnvd\" (\"__id\" varchar(255), \"Start_Date\" timestamptz, \"Due_Date\" timestamptz, \"__version\" integer, constraint \"temp_cpyrhzrnvd_pkey\" primary key (\"__id\"))",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "9cb115be3103b92f",
+      "parentId": "0db7164558ab0cc0",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194436000,
+      "durationUs": 7963,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "19848abb622682a8",
+      "parentId": "9cb115be3103b92f",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194437023,
+      "durationUs": 7200,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "eae45522e4738cd9",
+      "parentId": "19848abb622682a8",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194437223,
+      "durationUs": 6985,
+      "tags": {
+        "db.query.text": "insert into \"temp_cpyrhzrnvd\" (\"Due_Date\", \"Start_Date\", \"__id\", \"__version\") values ('2026-07-03T00:00:00.000Z', '2026-06-26T00:00:00.000Z', 'rec8EAjxkcgbcUhn5tz', 9), ('2026-07-04T00:00:00.000Z', '2026-06-27T00:00:00.000Z', 'recDaU2YoMwe8eF3LlF', 9), ('2026-07-05T00:00:00.000Z', '2026-06-28T00:00:00.000Z', 'reczEq9dlDfaAYEjl5r', 9), ('2026-07-06T00:00:00.000Z', '2026-06-29T00:00:00.000Z', 'recSWQc0CSKXJiQYXHd', 9), ('2026-07-07T00:00:00.000Z', '2026-06-30T00:00:00.000Z', 'recliMFNZzxUV6HxGol', 9), ('2026-07-08T00:00:00.000Z', '2026-07-01T00:00:00.000Z', 'rec4Q7RvGjLtALesbyi', 9), ('2026-07-09T00:00:00.000Z', '2026-07-02T00:00:00.000Z', 'rec0UDu0gGTatbdvGdK', 9), ('2026-07-10T00:00:00.000Z', '2026-07-03T00:00:00.000Z', 'recUqcFlr4GdSR8uD9s', 9), ('2026-07-11T00:00:00.000Z', '2026-07-04T00:00:00.000Z', 'recjDEbZvhjTMTnxKZG', 9), ('2026-07-12T00:00:00.000Z', '2026-07-05T00:00:00.000Z', 'recuDhI8skUdadksT0v', 9), ('2026-07-13T00:00:00.000Z', '2026-07-06T00:00:00.000Z', 'recvZhC8qwMjzeOf3HQ', 9), ('2026-07-14T00:00:00.000Z', '2026-07-07T00:00:00.000Z', 'recqPVE84WOD5U3QyjP', 9), ('2026-07-15T00:00:00.000Z', '2026-07-08T00:00:00.000Z', 'rec7cnmRiiox7a9dIkX', 9), ('2026-07-16T00:00:00.000Z', '2026-07-09T00:00:00.000Z', 'recj4hJClLI6b5JCC5d', 9), ('2026-07-17T00:00:00.000Z', '2026-07-10T00:00:00.000Z', 'rec9Ku2dOKO6VVW8hYB', 9), ('2026-07-18T00:00:00.000Z', '2026-07-11T00:00:00.000Z', 'recjPLv5T4Zkc4OA8GK', 9), ('2026-07-19T00:00:00.000Z', '2026-07-12T00:00:00.000Z', 'recDin5Axr26T5cykRN', 9), ('2026-07-20T00:00:00.000Z', '2026-07-13T00:00:00.000Z', 'recZl6xCkV0ck5eJAvE', 9), ('2026-07-21T00:00:00.000Z', '2026-07-14T00:00:00.000Z', 'reci1fGR97WLWTx3UrT', 9), ('2026-07-22T00:00:00.000Z', '2026-07-15T00:00:00.000Z', 'recaQVoE34WiUysc9a4', 9), ('2026-07-23T00:00:00.000Z', '2026-07-16T00:00:00.000Z', 'recvJLx4QIKzKs8fxLk', 9), ('2026-07-24T00:00:00.000Z', '2026-07-17T00:00:00.000Z', 'recIfF18Ysf95ZUniwj', 9), ('2026-07-25T00:00:00.000Z', '2026-07-18T00:00:00.000Z', 'rechre4Vl8tSiaOGBM5', 9), ('2026-07-26T00:00:00.000Z', '2…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "e0171186a1038b30",
+      "parentId": "0db7164558ab0cc0",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194444000,
+      "durationUs": 14800,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "6ed79cb0696ec9ba",
+      "parentId": "e0171186a1038b30",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194444844,
+      "durationUs": 14507,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "9e492933038997e9",
+      "parentId": "6ed79cb0696ec9ba",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194444878,
+      "durationUs": 14457,
+      "tags": {
+        "db.query.text": "update \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" set \"Start_Date\" = \"temp_cpyrhzrnvd\".\"Start_Date\", \"Due_Date\" = \"temp_cpyrhzrnvd\".\"Due_Date\", \"__version\" = \"temp_cpyrhzrnvd\".\"__version\" from \"temp_cpyrhzrnvd\" where \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\".\"__id\" = \"temp_cpyrhzrnvd\".\"__id\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "57d2f1d270992168",
+      "parentId": "0db7164558ab0cc0",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194459000,
+      "durationUs": 907,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "77858fb1077e9103",
+      "parentId": "57d2f1d270992168",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194459671,
+      "durationUs": 646,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "c173ff632dfc0fd7",
+      "parentId": "77858fb1077e9103",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194459713,
+      "durationUs": 592,
+      "tags": {
+        "db.query.text": "drop table \"temp_cpyrhzrnvd\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "5538f549369fe451",
+      "parentId": "e8e3b343a398aa58",
+      "name": "RawOpStagingService.saveRawOps",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194460000,
+      "durationUs": 1964,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "2bc1de90796b10c8",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194480000,
+      "durationUs": 1901,
+      "tags": {
+        "method": "findUnique",
+        "model": "TableMeta",
+        "name": "TableMeta.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "f7ac64d68c63dce4",
+      "parentId": "2bc1de90796b10c8",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194480315,
+      "durationUs": 1480,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "cd52d16d2abd84d7",
+      "parentId": "f7ac64d68c63dce4",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194480567,
+      "durationUs": 618,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "35b1f2537a95f465",
+      "parentId": "f7ac64d68c63dce4",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194481238,
+      "durationUs": 490,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"base\".\"id\", \"public\".\"base\".\"space_id\" FROM \"public\".\"base\" WHERE \"public\".\"base\".\"id\" IN ($1) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "b7abac62ba83f8a2",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194482000,
+      "durationUs": 1197,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "7fb93c9b6b0c1de3",
+      "parentId": "b7abac62ba83f8a2",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194482290,
+      "durationUs": 900,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "1c5128112aea0ebb",
+      "parentId": "7fb93c9b6b0c1de3",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194482568,
+      "durationUs": 581,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"space_id\", \"public\".\"space_data_db_binding\".\"data_db_connection_id\", \"public\".\"space_data_db_binding\".\"mode\"::text, \"public\".\"space_data_db_binding\".\"state\"::text, \"public\".\"space_data_db_binding\".\"created_by\", \"public\".\"space_data_db_binding\".\"created_time\", \"public\".\"space_data_db_binding\".\"last_modified_time\", \"public\".\"space_data_db_binding\".\"last_history_flushed_at\", \"public\".\"space_data_db_binding\".\"last_removal_flushed_at\" FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "e8f59744a93777bf",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194483000,
+      "durationUs": 1112,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "8640c0b856db1005",
+      "parentId": "e8f59744a93777bf",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194483537,
+      "durationUs": 783,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "66a5dbea7935bec3",
+      "parentId": "8640c0b856db1005",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194483648,
+      "durationUs": 644,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"mode\"::text FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "e360b5a05f78a8ee",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194485000,
+      "durationUs": 13889,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "4c63518a603a3043",
+      "parentId": "e360b5a05f78a8ee",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194485612,
+      "durationUs": 12693,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "37debe37febc7152",
+      "parentId": "4c63518a603a3043",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194485682,
+      "durationUs": 11698,
+      "tags": {
+        "db.query.text": "select \"__id\", \"__version\", \"__last_modified_time\", \"__last_modified_by\" from \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" where \"__id\" in ('recCm9Wx5KfqOAjGuiy', 'recjBT1T6YcG2saakgL', 'recfMsI30Zah0hYJdaT', 'receYKsZceMnkzLN9j3', 'recsLzucgPwO2zrcE1D', 'recklbVHKfWiCihdggi', 'recML4ygaSNUpsR0mi2', 'recc0JHoD0ZnaEXBOqF', 'recjMkNEDfZzTrdkrEB', 'recJCiHaDBLoZ37XrUM', 'recC5wZEDwUBIH7fYL5', 'reccFWGwUKMTanaDrXQ', 'recFTvgqPdC7BhwDyMF', 'recFLS9Addjllf1zw1v', 'recFkyx0hTBOa896bOG', 'recC7OVd2fnwVz8wc4S', 'recaZBBiX2vXLvC4A5N', 'recKV4D1GTPzowtPlbK', 'rechHSLnUlhpa3vhRsj', 'recTbIcooPef3WVAmYP', 'rechfsA8VRHORP2qBJ0', 'recMXimx2DNm56Yt64M', 'recZ8wLSsg82hGd1sgi', 'recKD801CwBvnoVE5FT', 'recx3MIuJhk55ysDtUm', 'recWqmfK7uGTRaZJwM3', 'recmkyNwJl99Vjhuisc', 'recgqxPnMbmNJ85SfnT', 'recpJoQA48beKyAX4Fh', 'recDNx8MzMNqdGZuHKR', 'recgPZ5L8AQJw6OZg9n', 'recEWrAgAXr9i0rojU0', 'recx8Y06g535xnbGeoa', 'recjXWzjVh3fRuAHbXV', 'reckcV2FYoJNvBn8QnH', 'rec36P6xWt8RcwFT1Pj', 'reckjnnIgfxP308SL4n', 'recL1SfgQemgw51lSDS', 'recb1RIO05aGo0aq4gk', 'recYH8cG551PbGkKqK1', 'rec7NXCqqE3HGdOEUzC', 'recMZpDKc22OP0oCClQ', 'recZUhK2NXI60o77mfG', 'reczotpU2uo6PbKl2aB', 'rechdaAcJ7GEKl6svLT', 'recEFqChyXLbpfAemxP', 'recZMZYGTXAEEWkBd2R', 'recxLw0rbDc2lw7EPsm', 'recK48IpriJ5ylA4JH0', 'recgG34lI9ZECWe23B2', 'rec4IrOLJDSBAjeDNyT', 'recHhiIqZW1DtK3sxNQ', 'receBBGHE1BhAvtAgmO', 'recq4g9Ho6ZnW7lap9r', 'recbgRApHlLbVqb6ifc', 'recudZyOfRjgtQaadA2', 'recB7hAUgAAWfKxpnm7', 'recgc5zMQ5NMa5VoPY6', 'recithaTOaqLaePMzul', 'rec2KHrdV9q5pwaC1Ms', 'recqKrciaQHdGUu2o7G', 'recVkDYaKep7yTK5eVa', 'recGxFeVTQmYDcmhMMY', 'rec4TUa4Ti5YYofLRmq', 'recFZqSPCZ8ejtTEMIq', 'recNWJ1YZ0Scxu2o7zh', 'recXKxfZlqEWrCaGd7c', 'recoSZH8vqkiqN1MmHm', 'reccQDprMPphNTCIMf2', 'rec8OJr4zKM3ppatNEQ', 'recbcsuJQJhjmJ3aCdB', 'recK6H15yEM06BwGKZo', 'recCUMmj3FDXoiEtib4', 'recRUwB7I1I7hxiFnEo', 'recFOTpsiQbaQjATj7w', 'recPEb9fL2DpQ0FqFR4', 'rec7QBjV5bsgVNTIdS0', 'recXrKkQCyVMg0FEQ1x', 'recnzel5NnSaKKi8xWq', 'recAr3bESVWRlSwmytr', 'recrKh3JFKbJEn3VQqk', 'recBP8V5rNoVte0Qa8s', 'rec3nzL…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "65a6db03934462dd",
+      "parentId": "e8e3b343a398aa58",
+      "name": "BatchService.executeUpdateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194501000,
+      "durationUs": 44122,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "b90a2a9f50ff28f5",
+      "parentId": "65a6db03934462dd",
+      "name": "BatchService.batchUpdateDB",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194503000,
+      "durationUs": 42108,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "BatchService.batchUpdateDB"
+      }
+    },
+    {
+      "id": "f6c921fe0cb694a0",
+      "parentId": "b90a2a9f50ff28f5",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194505000,
+      "durationUs": 1486,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "27c729b2621bad05",
+      "parentId": "f6c921fe0cb694a0",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194505660,
+      "durationUs": 1139,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "a6c5ddc6a7a652c6",
+      "parentId": "27c729b2621bad05",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194505701,
+      "durationUs": 1082,
+      "tags": {
+        "db.query.text": "create temporary table \"temp_cpysuibnhu\" (\"__id\" varchar(255), \"Start_Date\" timestamptz, \"Due_Date\" timestamptz, \"__version\" integer, constraint \"temp_cpysuibnhu_pkey\" primary key (\"__id\"))",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "f6ebbde1da0e5969",
+      "parentId": "b90a2a9f50ff28f5",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194507000,
+      "durationUs": 21329,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "d2917b3f80d242aa",
+      "parentId": "f6ebbde1da0e5969",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194507519,
+      "durationUs": 7299,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "81ff81a7ad8d7d59",
+      "parentId": "d2917b3f80d242aa",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194507689,
+      "durationUs": 7113,
+      "tags": {
+        "db.query.text": "insert into \"temp_cpysuibnhu\" (\"Due_Date\", \"Start_Date\", \"__id\", \"__version\") values ('2026-03-30T00:00:00.000Z', '2026-03-23T00:00:00.000Z', 'recCm9Wx5KfqOAjGuiy', 9), ('2026-03-31T00:00:00.000Z', '2026-03-24T00:00:00.000Z', 'recjBT1T6YcG2saakgL', 9), ('2026-04-01T00:00:00.000Z', '2026-03-25T00:00:00.000Z', 'recfMsI30Zah0hYJdaT', 9), ('2026-04-02T00:00:00.000Z', '2026-03-26T00:00:00.000Z', 'receYKsZceMnkzLN9j3', 9), ('2026-04-03T00:00:00.000Z', '2026-03-27T00:00:00.000Z', 'recsLzucgPwO2zrcE1D', 9), ('2026-04-04T00:00:00.000Z', '2026-03-28T00:00:00.000Z', 'recklbVHKfWiCihdggi', 9), ('2026-04-05T00:00:00.000Z', '2026-03-29T00:00:00.000Z', 'recML4ygaSNUpsR0mi2', 9), ('2026-04-06T00:00:00.000Z', '2026-03-30T00:00:00.000Z', 'recc0JHoD0ZnaEXBOqF', 9), ('2026-04-07T00:00:00.000Z', '2026-03-31T00:00:00.000Z', 'recjMkNEDfZzTrdkrEB', 9), ('2026-04-08T00:00:00.000Z', '2026-04-01T00:00:00.000Z', 'recJCiHaDBLoZ37XrUM', 9), ('2026-04-09T00:00:00.000Z', '2026-04-02T00:00:00.000Z', 'recC5wZEDwUBIH7fYL5', 9), ('2026-04-10T00:00:00.000Z', '2026-04-03T00:00:00.000Z', 'reccFWGwUKMTanaDrXQ', 9), ('2026-04-11T00:00:00.000Z', '2026-04-04T00:00:00.000Z', 'recFTvgqPdC7BhwDyMF', 9), ('2026-04-12T00:00:00.000Z', '2026-04-05T00:00:00.000Z', 'recFLS9Addjllf1zw1v', 9), ('2026-04-13T00:00:00.000Z', '2026-04-06T00:00:00.000Z', 'recFkyx0hTBOa896bOG', 9), ('2026-04-14T00:00:00.000Z', '2026-04-07T00:00:00.000Z', 'recC7OVd2fnwVz8wc4S', 9), ('2026-04-15T00:00:00.000Z', '2026-04-08T00:00:00.000Z', 'recaZBBiX2vXLvC4A5N', 9), ('2026-04-16T00:00:00.000Z', '2026-04-09T00:00:00.000Z', 'recKV4D1GTPzowtPlbK', 9), ('2026-04-17T00:00:00.000Z', '2026-04-10T00:00:00.000Z', 'rechHSLnUlhpa3vhRsj', 9), ('2026-04-18T00:00:00.000Z', '2026-04-11T00:00:00.000Z', 'recTbIcooPef3WVAmYP', 9), ('2026-04-19T00:00:00.000Z', '2026-04-12T00:00:00.000Z', 'rechfsA8VRHORP2qBJ0', 9), ('2026-04-20T00:00:00.000Z', '2026-04-13T00:00:00.000Z', 'recMXimx2DNm56Yt64M', 9), ('2026-04-21T00:00:00.000Z', '2026-04-14T00:00:00.000Z', 'recZ8wLSsg82hGd1sgi', 9), ('2026-04-22T00:00:00.000Z', '2…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "1cc11d779f4d241f",
+      "parentId": "b90a2a9f50ff28f5",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194528000,
+      "durationUs": 16052,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "787e9ba122c7144f",
+      "parentId": "1cc11d779f4d241f",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194528550,
+      "durationUs": 15739,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "3e3da6c9ba76d74d",
+      "parentId": "787e9ba122c7144f",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194528597,
+      "durationUs": 15674,
+      "tags": {
+        "db.query.text": "update \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" set \"Start_Date\" = \"temp_cpysuibnhu\".\"Start_Date\", \"Due_Date\" = \"temp_cpysuibnhu\".\"Due_Date\", \"__version\" = \"temp_cpysuibnhu\".\"__version\" from \"temp_cpysuibnhu\" where \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\".\"__id\" = \"temp_cpysuibnhu\".\"__id\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "eb48bf4cab92814e",
+      "parentId": "b90a2a9f50ff28f5",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194544000,
+      "durationUs": 1013,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "0e17d2dd5e328031",
+      "parentId": "eb48bf4cab92814e",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194544657,
+      "durationUs": 717,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "444dac287bb384c3",
+      "parentId": "0e17d2dd5e328031",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194544694,
+      "durationUs": 665,
+      "tags": {
+        "db.query.text": "drop table \"temp_cpysuibnhu\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "99ac81e23cb0fa8d",
+      "parentId": "e8e3b343a398aa58",
+      "name": "RawOpStagingService.saveRawOps",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194545000,
+      "durationUs": 1836,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "1826c17a514766eb",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194566000,
+      "durationUs": 1975,
+      "tags": {
+        "method": "findUnique",
+        "model": "TableMeta",
+        "name": "TableMeta.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "8b22bca9d500bb8a",
+      "parentId": "1826c17a514766eb",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194566744,
+      "durationUs": 1591,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "4459e834c37ddea4",
+      "parentId": "8b22bca9d500bb8a",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194567009,
+      "durationUs": 661,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"base_id\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "7f43493d1a73a14d",
+      "parentId": "8b22bca9d500bb8a",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194567734,
+      "durationUs": 532,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"base\".\"id\", \"public\".\"base\".\"space_id\" FROM \"public\".\"base\" WHERE \"public\".\"base\".\"id\" IN ($1) OFFSET $2",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "6732793ff41a0a7e",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194568000,
+      "durationUs": 1142,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "9898714e92d394ab",
+      "parentId": "6732793ff41a0a7e",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194568777,
+      "durationUs": 873,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "f51286694e9034be",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194569000,
+      "durationUs": 962,
+      "tags": {
+        "method": "findUnique",
+        "model": "SpaceDataDbBinding",
+        "name": "SpaceDataDbBinding.findUnique",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ffd7f7eb43e8cc5d",
+      "parentId": "9898714e92d394ab",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194569051,
+      "durationUs": 567,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"space_id\", \"public\".\"space_data_db_binding\".\"data_db_connection_id\", \"public\".\"space_data_db_binding\".\"mode\"::text, \"public\".\"space_data_db_binding\".\"state\"::text, \"public\".\"space_data_db_binding\".\"created_by\", \"public\".\"space_data_db_binding\".\"created_time\", \"public\".\"space_data_db_binding\".\"last_modified_time\", \"public\".\"space_data_db_binding\".\"last_history_flushed_at\", \"public\".\"space_data_db_binding\".\"last_removal_flushed_at\" FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "0919985a27f0c9a9",
+      "parentId": "f51286694e9034be",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194569962,
+      "durationUs": 701,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "a2946ae47df1d9f2",
+      "parentId": "0919985a27f0c9a9",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194570092,
+      "durationUs": 549,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"space_data_db_binding\".\"id\", \"public\".\"space_data_db_binding\".\"mode\"::text FROM \"public\".\"space_data_db_binding\" WHERE (\"public\".\"space_data_db_binding\".\"space_id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "02e3bd9be474ddb3",
+      "parentId": "e8e3b343a398aa58",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194571000,
+      "durationUs": 9538,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "edcb4bc13c376ced",
+      "parentId": "02e3bd9be474ddb3",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194571518,
+      "durationUs": 8437,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "71029d41513ef638",
+      "parentId": "edcb4bc13c376ced",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194571594,
+      "durationUs": 7826,
+      "tags": {
+        "db.query.text": "select \"__id\", \"__version\", \"__last_modified_time\", \"__last_modified_by\" from \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" where \"__id\" in ('reclzCwLaYWntQ7tF9h', 'recQimKUkAYaiU3xrSo', 'recaGjr7HQ8ho8FIk2L', 'recQPd4xqVZdr5m1gRs', 'recbxzA9YLqfwYNrraC', 'recUua4hGsnJexfRjA4', 'recDTnTYhlw6UDSHOvA', 'rec4CIRDBzj7zf7U8zv', 'rec7Pp5pPUWaVt91kso', 'rechVgtKwq1kQUZafVx', 'recKyZBcljeV7n6Vz6Q', 'recJ5qphC78RbHeIDQ5', 'recaxeUhH7dHcv6kguj', 'recJar11FFQkfR1UVpb', 'recylh2VvFpPBCPT3vs', 'rec6btmyo5EXcLyaiwq', 'recgB8HX3I1KBagsrRS', 'rec3KPMvx66yi0FDBy7', 'recyoeFKWXSagG2pwlR', 'recdcsM32lWkC6lbavc', 'recTCaOyWCXuI9RV7nO', 'reczXbEFyUZNRygCMrr', 'recNS1gPF8ekaNOvSUb', 'recPzvUXRnt7LvSQVY1', 'recVDAO5qoPqESu6Pzq', 'reciRGGQ5zzj7Bzuvnh', 'recAqOmP2GrMH9KZcED', 'recdkRMozWg2WUp6lEd', 'recplbC2ZRAcpzjvACD', 'recN371OwSoFcxtT7Zb', 'recgKHewgwlIpUBrhoK', 'rec19uCaLAWZ2vP6fRB', 'recFUnEpZA2lCTW98dg', 'recsUnAO9NmYXiIyzAo', 'recwxnhs7iyC7CtEfDf', 'recUpojhlKQHu88Ee7c', 'reco1VJx3Rnh3B4t8kU', 'recAo0lQS4ObBjruyRa', 'rec8x1gEEGVEpbaRL5j', 'recMID0weWgWN7UY8NM', 'recjkkVs5INJPyISZBv', 'recuNeKad5Don1xh5xC', 'recJhz1AAF5lUByynRg', 'rec1wcPohYDluTrzSWj', 'rec5rsQKiujJse84Fe4', 'rec8PdOg5fbeCkTAgxL', 'rec0MFbzgHV4izyZ8bf', 'recnLQJk3fLgjC0WN2j', 'recN1TlAaXdS0yJtOPS', 'recBWuPFZM0yrFjPDNu', 'recoCQs1Tv666JthGgv', 'recIod62gZSE6v1CgZU', 'recLh21k5yRrJgV6ObB', 'recEpeapGRfGu0eIiUj', 'recyMWFdL4GhCj2Bpj4', 'recRywXSsdUjDxYJ5Ni', 'recrjldGQnjqbmYpL1p', 'reccx1EGzvtA2JYi6Ax', 'rec6PrDTcvjledf3MAK', 'recPmizZCRFGvwg5ghi', 'recJi3Ox2iNkWYtX0Or', 'recM5Ab1t81OVML78yf', 'rec2U7wBaxC2mLyFzJk', 'reclUwccXl9IIOXNX1k', 'recaLhNjd78BPaPgof2', 'recwc1Ke0b9bs3sQ86H', 'recX0cz4Jm4TVr3RO7o', 'recSUplKTX9xJaOCDiQ', 'recPZZtROKPFWnuhWQz', 'rec2DMgrsGw2gEFxit0', 'recbHeyrS4YZsr8bZHH', 'recCzZZVdlJ0vGAxI1I', 'reccLdjytIC1bsPgpNP', 'recc7TBrGKBhwISiJGE', 'reciE985gYZn7oCsFpj', 'recs5Vr1pKIS1MnVPzR', 'rec4ovOn6mjQQHZxPkp', 'recBbwEG99k3Dnkav2q', 'receqAXyumowIqDjdBC', 'recqdMQaDKBCOdTwabW', 'rec89Y7kDDXRyBpS5nk', 'recy5Z6c9DZKj6WPhFA', 'recAN1B…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "a958b00bb2aaaf50",
+      "parentId": "e8e3b343a398aa58",
+      "name": "BatchService.executeUpdateRecords",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194583000,
+      "durationUs": 34202,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "f674efdbe53cc343",
+      "parentId": "a958b00bb2aaaf50",
+      "name": "BatchService.batchUpdateDB",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194585000,
+      "durationUs": 32190,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "BatchService.batchUpdateDB"
+      }
+    },
+    {
+      "id": "e73c354341d2c26d",
+      "parentId": "f674efdbe53cc343",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194586000,
+      "durationUs": 5861,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "f7dc7829ed979e93",
+      "parentId": "e73c354341d2c26d",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194587094,
+      "durationUs": 5549,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "a4a6517dc9e82701",
+      "parentId": "f7dc7829ed979e93",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194587128,
+      "durationUs": 5501,
+      "tags": {
+        "db.query.text": "create temporary table \"temp_vpgjfyxyhb\" (\"__id\" varchar(255), \"Start_Date\" timestamptz, \"Due_Date\" timestamptz, \"__version\" integer, constraint \"temp_vpgjfyxyhb_pkey\" primary key (\"__id\"))",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "8a5f52a1bd95aa25",
+      "parentId": "f674efdbe53cc343",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194592000,
+      "durationUs": 8152,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "b9f5b0a7c65f3216",
+      "parentId": "8a5f52a1bd95aa25",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194593194,
+      "durationUs": 7194,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "e6d5eb32b144ad29",
+      "parentId": "b9f5b0a7c65f3216",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194593364,
+      "durationUs": 7009,
+      "tags": {
+        "db.query.text": "insert into \"temp_vpgjfyxyhb\" (\"Due_Date\", \"Start_Date\", \"__id\", \"__version\") values ('2026-12-25T00:00:00.000Z', '2026-12-18T00:00:00.000Z', 'reclzCwLaYWntQ7tF9h', 9), ('2026-12-26T00:00:00.000Z', '2026-12-19T00:00:00.000Z', 'recQimKUkAYaiU3xrSo', 9), ('2026-12-27T00:00:00.000Z', '2026-12-20T00:00:00.000Z', 'recaGjr7HQ8ho8FIk2L', 9), ('2026-12-28T00:00:00.000Z', '2026-12-21T00:00:00.000Z', 'recQPd4xqVZdr5m1gRs', 9), ('2026-12-29T00:00:00.000Z', '2026-12-22T00:00:00.000Z', 'recbxzA9YLqfwYNrraC', 9), ('2026-12-30T00:00:00.000Z', '2026-12-23T00:00:00.000Z', 'recUua4hGsnJexfRjA4', 9), ('2026-12-31T00:00:00.000Z', '2026-12-24T00:00:00.000Z', 'recDTnTYhlw6UDSHOvA', 9), ('2027-01-01T00:00:00.000Z', '2026-12-25T00:00:00.000Z', 'rec4CIRDBzj7zf7U8zv', 9), ('2027-01-02T00:00:00.000Z', '2026-12-26T00:00:00.000Z', 'rec7Pp5pPUWaVt91kso', 9), ('2027-01-03T00:00:00.000Z', '2026-12-27T00:00:00.000Z', 'rechVgtKwq1kQUZafVx', 9), ('2027-01-04T00:00:00.000Z', '2026-12-28T00:00:00.000Z', 'recKyZBcljeV7n6Vz6Q', 9), ('2027-01-05T00:00:00.000Z', '2026-12-29T00:00:00.000Z', 'recJ5qphC78RbHeIDQ5', 9), ('2027-01-06T00:00:00.000Z', '2026-12-30T00:00:00.000Z', 'recaxeUhH7dHcv6kguj', 9), ('2027-01-07T00:00:00.000Z', '2026-12-31T00:00:00.000Z', 'recJar11FFQkfR1UVpb', 9), ('2027-01-08T00:00:00.000Z', '2027-01-01T00:00:00.000Z', 'recylh2VvFpPBCPT3vs', 9), ('2026-01-09T00:00:00.000Z', '2026-01-02T00:00:00.000Z', 'rec6btmyo5EXcLyaiwq', 9), ('2026-01-10T00:00:00.000Z', '2026-01-03T00:00:00.000Z', 'recgB8HX3I1KBagsrRS', 9), ('2026-01-11T00:00:00.000Z', '2026-01-04T00:00:00.000Z', 'rec3KPMvx66yi0FDBy7', 9), ('2026-01-12T00:00:00.000Z', '2026-01-05T00:00:00.000Z', 'recyoeFKWXSagG2pwlR', 9), ('2026-01-13T00:00:00.000Z', '2026-01-06T00:00:00.000Z', 'recdcsM32lWkC6lbavc', 9), ('2026-01-14T00:00:00.000Z', '2026-01-07T00:00:00.000Z', 'recTCaOyWCXuI9RV7nO', 9), ('2026-01-15T00:00:00.000Z', '2026-01-08T00:00:00.000Z', 'reczXbEFyUZNRygCMrr', 9), ('2026-01-16T00:00:00.000Z', '2026-01-09T00:00:00.000Z', 'recNS1gPF8ekaNOvSUb', 9), ('2026-01-17T00:00:00.000Z', '2…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "f48cb27d25c948f9",
+      "parentId": "f674efdbe53cc343",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194601000,
+      "durationUs": 15225,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "1e396628cce30a12",
+      "parentId": "f48cb27d25c948f9",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194601244,
+      "durationUs": 14855,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "20a707e4396691aa",
+      "parentId": "1e396628cce30a12",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194601281,
+      "durationUs": 14779,
+      "tags": {
+        "db.query.text": "update \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" set \"Start_Date\" = \"temp_vpgjfyxyhb\".\"Start_Date\", \"Due_Date\" = \"temp_vpgjfyxyhb\".\"Due_Date\", \"__version\" = \"temp_vpgjfyxyhb\".\"__version\" from \"temp_vpgjfyxyhb\" where \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\".\"__id\" = \"temp_vpgjfyxyhb\".\"__id\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "044baf6dbdfbf6df",
+      "parentId": "f674efdbe53cc343",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194616000,
+      "durationUs": 877,
+      "tags": {
+        "method": "executeRaw",
+        "name": "executeRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "5185c71e62607260",
+      "parentId": "044baf6dbdfbf6df",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194616473,
+      "durationUs": 612,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "f9dead94d2684a93",
+      "parentId": "5185c71e62607260",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194616500,
+      "durationUs": 551,
+      "tags": {
+        "db.query.text": "drop table \"temp_vpgjfyxyhb\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "43718d95219bd17d",
+      "parentId": "e8e3b343a398aa58",
+      "name": "RawOpStagingService.saveRawOps",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194617000,
+      "durationUs": 1469,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "fa373163e17911b2",
+      "parentId": "89b29714c228644f",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194636709,
+      "durationUs": 2227,
+      "tags": {
+        "db.query.text": "COMMIT",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "5686801b3acb30f5",
+      "parentId": "9a9d86aa5ac43249",
+      "name": "ShareDbService.updateTableMetaByRawOpMap",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194639000,
+      "durationUs": 31455,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "5b03086e283f1893",
+      "parentId": "9a9d86aa5ac43249",
+      "name": "pg.query:COMMIT e2e_test_teable",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194639000,
+      "durationUs": 277,
+      "tags": {
+        "db.namespace": "e2e_test_teable",
+        "db.query.text": "COMMIT",
+        "db.system.name": "postgresql",
+        "otel.scope.name": "@opentelemetry/instrumentation-pg",
+        "otel.scope.version": "0.74.0",
+        "server.address": "127.0.0.1",
+        "server.port": "25432",
+        "span.kind": "client",
+        "teable.db.role": "meta",
+        "teable.db.source": "PRISMA_META_DATABASE_URL",
+        "teable.db.url": "postgresql://teable@127.0.0.1:25432/e2e_test_teable"
+      }
+    },
+    {
+      "id": "4ad5ce7349074857",
+      "parentId": "5686801b3acb30f5",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194639000,
+      "durationUs": 31280,
+      "tags": {
+        "method": "updateMany",
+        "model": "TableMeta",
+        "name": "TableMeta.updateMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "fe141718921fe6a6",
+      "parentId": "4ad5ce7349074857",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194639489,
+      "durationUs": 30888,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ad84b77f76395c49",
+      "parentId": "9a9d86aa5ac43249",
+      "name": "RecordService.getSnapshotBulkWithPermission",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194640000,
+      "durationUs": 570645,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordService.getSnapshotBulkWithPermission"
+      }
+    },
+    {
+      "id": "869d610bd6d882e0",
+      "parentId": "23447df1206c64ea",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194640000,
+      "durationUs": 23481,
+      "tags": {
+        "method": "findUniqueOrThrow",
+        "model": "TableMeta",
+        "name": "TableMeta.findUniqueOrThrow",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "23447df1206c64ea",
+      "parentId": "ad84b77f76395c49",
+      "name": "RecordService.getDbTableName",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194640000,
+      "durationUs": 23593,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordService.getDbTableName"
+      }
+    },
+    {
+      "id": "4b007eaea3691771",
+      "parentId": "869d610bd6d882e0",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194640970,
+      "durationUs": 22973,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "afa50c771143e411",
+      "parentId": "4b007eaea3691771",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194641168,
+      "durationUs": 22695,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"table_meta\".\"id\", \"public\".\"table_meta\".\"db_table_name\" FROM \"public\".\"table_meta\" WHERE (\"public\".\"table_meta\".\"id\" = $1 AND 1=1) LIMIT $2 OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "a5ee8aace2059f8b",
+      "parentId": "fe141718921fe6a6",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194641181,
+      "durationUs": 22765,
+      "tags": {
+        "db.query.text": "BEGIN",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "f0252eae7fc61856",
+      "parentId": "ad84b77f76395c49",
+      "name": "RecordService.getFieldsByProjection",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194664000,
+      "durationUs": 836,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordService.getFieldsByProjection"
+      }
+    },
+    {
+      "id": "15874f465cf6f966",
+      "parentId": "fe141718921fe6a6",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194664044,
+      "durationUs": 5451,
+      "tags": {
+        "db.query.text": "UPDATE \"public\".\"table_meta\" SET \"last_modified_time\" = $1 WHERE \"public\".\"table_meta\".\"id\" IN ($2,$3,$4,$5,$6)",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "eb4464c9353acf43",
+      "parentId": "ad84b77f76395c49",
+      "name": "RecordQueryBuilderService.createRecordQueryBuilder",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194665000,
+      "durationUs": 843,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.v1.engine": "RecordQueryBuilderService.createRecordQueryBuilder"
+      }
+    },
+    {
+      "id": "f5cc8c6ad7c7494e",
+      "parentId": "ad84b77f76395c49",
+      "name": "MetaAncestryCache.get",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194668000,
+      "durationUs": 23,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal",
+        "teable.cache.enabled": "true",
+        "teable.cache.hit": "true",
+        "teable.meta.model": "table",
+        "teable.meta.operation": "findUnique",
+        "teable.meta.resource_id": "tble1TnvYmfwd37lZiS"
+      }
+    },
+    {
+      "id": "d6cc89e9acb0075b",
+      "parentId": "ad84b77f76395c49",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194668000,
+      "durationUs": 440724,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "d9b5062b55ad28e9",
+      "parentId": "d6cc89e9acb0075b",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194668982,
+      "durationUs": 419614,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "04d30814177bb5ed",
+      "parentId": "d9b5062b55ad28e9",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194669459,
+      "durationUs": 399895,
+      "tags": {
+        "db.query.text": "select \"t_tble1TnvYmfwd37lZiS\".\"__id\", \"t_tble1TnvYmfwd37lZiS\".\"__version\", \"t_tble1TnvYmfwd37lZiS\".\"__auto_number\", \"t_tble1TnvYmfwd37lZiS\".\"__created_time\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_time\", \"t_tble1TnvYmfwd37lZiS\".\"__created_by\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_by\", \"t_tble1TnvYmfwd37lZiS\".\"__created_by_actor_type\" as \"__created_by_actor_type\", \"t_tble1TnvYmfwd37lZiS\".\"__created_by_actor_id\" as \"__created_by_actor_id\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_by_actor_type\" as \"__last_modified_by_actor_type\", \"t_tble1TnvYmfwd37lZiS\".\"__last_modified_by_actor_id\" as \"__last_modified_by_actor_id\", \"t_tble1TnvYmfwd37lZiS\".\"Title\" as \"Title\", \"t_tble1TnvYmfwd37lZiS\".\"Description\" as \"Description\", \"t_tble1TnvYmfwd37lZiS\".\"Status\" as \"Status\", \"t_tble1TnvYmfwd37lZiS\".\"Priority\" as \"Priority\", \"t_tble1TnvYmfwd37lZiS\".\"Tags\" as \"Tags\", \"t_tble1TnvYmfwd37lZiS\".\"Amount\" as \"Amount\", \"t_tble1TnvYmfwd37lZiS\".\"Quantity\" as \"Quantity\", \"t_tble1TnvYmfwd37lZiS\".\"Start_Date\" as \"Start_Date\", \"t_tble1TnvYmfwd37lZiS\".\"Due_Date\" as \"Due_Date\", \"t_tble1TnvYmfwd37lZiS\".\"Active\" as \"Active\", \"t_tble1TnvYmfwd37lZiS\".\"Score\" as \"Score\", \"t_tble1TnvYmfwd37lZiS\".\"Owner_Text\" as \"Owner_Text\", \"t_tble1TnvYmfwd37lZiS\".\"Notes\" as \"Notes\", \"t_tble1TnvYmfwd37lZiS\".\"Category\" as \"Category\", \"t_tble1TnvYmfwd37lZiS\".\"Labels\" as \"Labels\", \"t_tble1TnvYmfwd37lZiS\".\"External_ID\" as \"External_ID\", \"t_tble1TnvYmfwd37lZiS\".\"Source\" as \"Source\", \"t_tble1TnvYmfwd37lZiS\".\"Percent\" as \"Percent\", \"t_tble1TnvYmfwd37lZiS\".\"Approved\" as \"Approved\", \"t_tble1TnvYmfwd37lZiS\".\"Comment\" as \"Comment\" from \"bseTestBaseId\".\"perf_seed_record_update_shared_mix_82b2b\" as \"t_tble1TnvYmfwd37lZiS\" where \"__id\" in ('receSfPcTkVHq7rWsRF', 'recRN2PhBcYkrR6POMX', 'recFHMPs4LMVLqV9Kve', 'reciIb6fza3AvtGIfJm', 'recHxe8RDMRRD7DPNtm', 'recCX44d62jnfT0ISjr', 'recZgpPyQtfGUrIZNiS', 'recMEzIlyYqsHBvmfP9', 'rec25PeTUIhiWM9BZg1', 'recRkWMESJLgISz6UNO', 'recMPNNUYCfru4q9gYg', 'recHiY0EMcdm8U2bYsw', 'recMLbirvLjupTM8Ogi', 'recPg8H0H8116sHjKb8', 'recXHhr71tTMaRq5jS4…[+6144 bytes]",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "2b5606d84babe145",
+      "parentId": "fe141718921fe6a6",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194669553,
+      "durationUs": 748,
+      "tags": {
+        "db.query.text": "COMMIT",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "8b19037e4ad8297e",
+      "parentId": "9a9d86aa5ac43249",
+      "name": "ShareDbService.publishOpsMap",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194670000,
+      "durationUs": 190286,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "f328306506f27d7e",
+      "parentId": "8b19037e4ad8297e",
+      "name": "RepairAttachmentOpService.getCollectionsAttachmentsContext",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194670000,
+      "durationUs": 4347,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "256ad518c8348797",
+      "parentId": "9a9d86aa5ac43249",
+      "name": "EventEmitterService.ops2Event",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194861000,
+      "durationUs": 116593,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "8e9a9bfddf93995d",
+      "parentId": "256ad518c8348797",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194985000,
+      "durationUs": 63079,
+      "tags": {
+        "method": "create",
+        "model": "AuditLog",
+        "name": "AuditLog.create",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "291e72c8ffe5e4d7",
+      "parentId": "256ad518c8348797",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194985000,
+      "durationUs": 63260,
+      "tags": {
+        "method": "findMany",
+        "model": "TaskReference",
+        "name": "TaskReference.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "a8f08596cc370209",
+      "parentId": "291e72c8ffe5e4d7",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194985832,
+      "durationUs": 62096,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "3cd367e692f5c4ee",
+      "parentId": "256ad518c8348797",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194986000,
+      "durationUs": 62729,
+      "tags": {
+        "method": "findMany",
+        "model": "Field",
+        "name": "Field.findMany",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "ff7a87e815dec7af",
+      "parentId": "256ad518c8348797",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194986000,
+      "durationUs": 62825,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "88347de97f614532",
+      "parentId": "a8f08596cc370209",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194986080,
+      "durationUs": 61768,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"task_reference\".\"id\", \"public\".\"task_reference\".\"from_field_id\" FROM \"public\".\"task_reference\" WHERE \"public\".\"task_reference\".\"from_field_id\" IN ($1,$2) OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "6c2a9e135b86ebcc",
+      "parentId": "8e9a9bfddf93995d",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194986081,
+      "durationUs": 62194,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "3779d25f27ba0d38",
+      "parentId": "6c2a9e135b86ebcc",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194986405,
+      "durationUs": 61760,
+      "tags": {
+        "db.query.text": "INSERT INTO \"public\".\"audit_log\" (\"id\",\"user_id\",\"action\",\"resource_id\",\"space_id\",\"base_id\",\"operation_id\",\"origin\",\"payload_version\",\"payload\",\"created_time\") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING \"public\".\"audit_log\".\"id\", \"public\".\"audit_log\".\"user_id\", \"public\".\"audit_log\".\"action\", \"public\".\"audit_log\".\"resource_id\", \"public\".\"audit_log\".\"space_id\", \"public\".\"audit_log\".\"base_id\", \"public\".\"audit_log\".\"operation_id\", \"public\".\"audit_log\".\"actor_type\", \"public\".\"audit_log\".\"actor_id\", \"public\".\"audit_log\".\"event_id\", \"public\".\"audit_log\".\"origin\", \"public\".\"audit_log\".\"payload_version\", \"public\".\"audit_log\".\"payload\", \"public\".\"audit_log\".\"created_time\"",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "3a5559d868f38b96",
+      "parentId": "ff7a87e815dec7af",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194986446,
+      "durationUs": 61514,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "c3aee132bfb96696",
+      "parentId": "3a5559d868f38b96",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194986487,
+      "durationUs": 61430,
+      "tags": {
+        "db.query.text": "select \"tm\".\"base_id\" as \"baseId\", \"tm\".\"name\" as \"tableName\", \"f\".\"id\" as \"fieldId\", \"f\".\"name\" as \"fieldName\", \"f\".\"options\" as \"fieldOptions\" from \"table_meta\" as \"tm\" inner join \"field\" as \"f\" on \"tm\".\"id\" = \"f\".\"table_id\" and \"tm\".\"deleted_time\" is null and \"f\".\"deleted_time\" is null where \"f\".\"table_id\" = 'tble1TnvYmfwd37lZiS' and \"f\".\"type\" = 'user'",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "70a9f53074450cab",
+      "parentId": "3cd367e692f5c4ee",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194986571,
+      "durationUs": 61532,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "3f7ac703a5462471",
+      "parentId": "70a9f53074450cab",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175194986815,
+      "durationUs": 61174,
+      "tags": {
+        "db.query.text": "SELECT \"public\".\"field\".\"id\" FROM \"public\".\"field\" WHERE (\"public\".\"field\".\"table_id\" = $1 AND \"public\".\"field\".\"type\" = $2 AND \"public\".\"field\".\"is_lookup\" IS NULL AND \"public\".\"field\".\"deleted_time\" IS NULL) OFFSET $3",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "76b7372a6224f716",
+      "parentId": "256ad518c8348797",
+      "name": "prisma:client:operation",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175195049000,
+      "durationUs": 1369,
+      "tags": {
+        "method": "queryRaw",
+        "name": "queryRaw",
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "0e1c1bb69b9783e9",
+      "parentId": "76b7372a6224f716",
+      "name": "prisma:engine:query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175195050038,
+      "durationUs": 950,
+      "tags": {
+        "otel.scope.name": "prisma",
+        "span.kind": "internal"
+      }
+    },
+    {
+      "id": "72eff7d27f58b939",
+      "parentId": "0e1c1bb69b9783e9",
+      "name": "prisma:engine:db_query",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175195050118,
+      "durationUs": 852,
+      "tags": {
+        "db.query.text": "select \"ws\".\"id\" as \"id\", \"ws\".\"workflow_id\" as \"workflowId\", ws.snapshot->>'baseId' as \"baseId\", (\n            SELECT elem\n            FROM jsonb_array_elements(ws.snapshot->'nodes') elem\n            WHERE elem->>'category' = 'trigger'\n            LIMIT 1\n          ) as \"trigger\" from \"workflow\" as \"w\" inner join \"workflow_snapshot\" as \"ws\" on \"w\".\"active_snapshot_id\" = \"ws\".\"id\" where \"w\".\"is_active\" = true and \"w\".\"subscribe_resource_id\" = 'tble1TnvYmfwd37lZiS' and \"w\".\"subscribe_trigger_type\" in ('recordCreated', 'recordUpdated', 'recordCreatedOrUpdated', 'recordMatchesConditions', 'formSubmitted', 'buttonClick') and \"w\".\"deleted_time\" is null",
+        "db.system": "postgresql",
+        "otel.scope.name": "prisma",
+        "span.kind": "client"
+      }
+    },
+    {
+      "id": "a0e7da2731ede41f",
+      "parentId": "ad84b77f76395c49",
+      "name": "RecordService.recordsPresignedUrl",
+      "service": "teable-perf-v1-shard-4-of-8-v1",
+      "startUs": 1796175195211000,
+      "durationUs": 42,
+      "tags": {
+        "otel.scope.name": "default",
+        "span.kind": "internal"
+      }
+    }
+  ],
+  "spanCount": 322,
+  "droppedSpanCount": 0,
+  "droppedTagBytes": 86016,
+  "runId": "46786389139",
+  "case": {
+    "caseId": "record-update/5k-date-fields-bulk-update",
+    "title": "Bulk update 5k rows across two date fields",
+    "engine": "v1",
+    "result": "pass",
+    "durationMs": 2210.7,
+    "stepId": "bulkUpdate5kMs",
+    "url": "http://127.0.0.1:34993/api/table/tble1TnvYmfwd37lZiS/record",
+    "runUrl": "https://github.com/teableio/teable-perf-lab/actions/runs/46786389139"
+  }
+}
