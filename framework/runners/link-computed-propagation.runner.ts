@@ -28,6 +28,8 @@ import {
   findSeedTable,
   type SeedCacheInfo,
 } from "../seed-cache";
+import { describeSeed, seedDigest } from "../seed-metadata";
+import { scanSeedRecords } from "./seed-records";
 import { pollUntilReady, sleep } from "../readiness";
 import { forEachRecordPage } from "../record-page-scan";
 import { withPerfTraceStep } from "../trace-collector";
@@ -445,7 +447,7 @@ type CachedSeed = {
   usersTableId: string;
   guestTableId: string;
   purchaseTableId: string;
-  seededRecordIds: string[];
+  recordIdsHash: string;
 };
 
 const parseCachedSeed = (
@@ -467,7 +469,7 @@ const persistCachedSeed = async (
   metadata: CachedSeed,
 ) => {
   await updateTableDescription(baseId, ordersTableId, {
-    description: `${METADATA_PREFIX}${JSON.stringify(metadata)}`,
+    description: describeSeed(METADATA_PREFIX, metadata),
   });
 };
 
@@ -1202,8 +1204,7 @@ const restoreFixture = async (
       !cachedSeed ||
       cachedSeed.fixtureVersion !== FIXTURE_VERSION ||
       cachedSeed.mode !== config.mode ||
-      cachedSeed.rowCount !== config.rowCount ||
-      cachedSeed.seededRecordIds.length !== config.rowCount
+      cachedSeed.rowCount !== config.rowCount
     ) {
       throw new Error(
         `Missing or stale cached seed metadata for ${ordersTableName}`,
@@ -1228,11 +1229,13 @@ const restoreFixture = async (
       purchaseTableId: cachedSeed.purchaseTableId,
       ordersFields,
       purchaseFields: resolvePurchaseFieldIds(purchaseFieldVos),
-      seededRecords: cachedSeed.seededRecordIds.map((recordId, index) => ({
-        rowOffset: index,
-        rowNumber: index + 1,
-        recordId,
-      })),
+      seededRecords: await scanSeedRecords(
+        cachedOrders.id,
+        ordersFields.titleFieldId,
+        config.rowCount,
+        orderTitle,
+        cachedSeed.recordIdsHash,
+      ),
       seedBatchDurations: [0],
       seedCacheInfo,
       seedCacheHit: true,
@@ -1509,7 +1512,7 @@ const createFixture = async (
       usersTableId: users.tableId,
       guestTableId: guest.tableId,
       purchaseTableId: purchase.id,
-      seededRecordIds: seededRecords.map((record) => record.recordId),
+      recordIdsHash: seedDigest(seededRecords),
     });
 
     return {
@@ -1767,6 +1770,8 @@ const prepareLcpFixture = async (
     seedCodeFiles: [
       new URL(import.meta.url),
       new URL("../seed-cache.ts", import.meta.url),
+      new URL("../seed-metadata.ts", import.meta.url),
+      new URL("./seed-records.ts", import.meta.url),
       new URL("./link-fixture.shared.ts", import.meta.url),
       new URL("./link-computed-propagation-workload.ts", import.meta.url),
     ],

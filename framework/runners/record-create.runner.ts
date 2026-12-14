@@ -25,6 +25,7 @@ import {
   findSeedTable,
   type SeedCacheInfo,
 } from "../seed-cache";
+import { describeSeed, seedDigest } from "../seed-metadata";
 import { queryPerfDb } from "../sql";
 import { withPerfTraceStep } from "../trace-collector";
 import type {
@@ -102,8 +103,7 @@ const RECORD_CREATE_CLEANUP_BATCH_SIZE = 100;
 type CachedCreatePayload = {
   fixtureVersion: string;
   rowCount: number;
-  fieldIds: string[];
-  records: CreateRecordPayload[];
+  fieldIdsHash: string;
 };
 
 const padRowNumber = (rowNumber: number) => String(rowNumber).padStart(5, "0");
@@ -335,7 +335,7 @@ const persistCachedCreatePayload = async (
   metadata: CachedCreatePayload,
 ) => {
   await updateTableDescription(baseId, tableId, {
-    description: `${RECORD_CREATE_METADATA_PREFIX}${JSON.stringify(metadata)}`,
+    description: describeSeed(RECORD_CREATE_METADATA_PREFIX, metadata),
   });
 };
 
@@ -345,34 +345,28 @@ const resolveCreatePayload = async (
   config: RecordCreateCaseConfig,
   cachedPayload?: CachedCreatePayload,
 ) => {
-  const fieldIds = fixture.fields.map((field) => field.id);
+  const fieldIdsHash = seedDigest(fixture.fields.map((field) => field.id));
   const payloadFields = selectRecordCreatePayloadFields(
     fixture.fields,
     config.createFieldNames,
   );
-  if (
-    cachedPayload?.fixtureVersion === RECORD_CREATE_FIXTURE_VERSION &&
-    cachedPayload.rowCount === config.rowCount &&
-    JSON.stringify(cachedPayload.fieldIds) === JSON.stringify(fieldIds)
-  ) {
-    return {
-      expectedRecords: cachedPayload.records,
-      records: projectRecordCreatePayloads(
-        cachedPayload.records,
-        payloadFields,
-      ),
-      payloadFields,
-      payloadCacheHit: true,
-    };
+  // Rebuild the deterministic payload before timing, even on a warm fixture.
+  if (cachedPayload) {
+    if (
+      cachedPayload.fixtureVersion !== RECORD_CREATE_FIXTURE_VERSION ||
+      cachedPayload.rowCount !== config.rowCount ||
+      cachedPayload.fieldIdsHash !== fieldIdsHash
+    ) {
+      throw new Error("Stale record create seed");
+    }
+  } else {
+    await persistCachedCreatePayload(baseId, fixture.tableId, {
+      fixtureVersion: RECORD_CREATE_FIXTURE_VERSION,
+      rowCount: config.rowCount,
+      fieldIdsHash,
+    });
   }
-
   const expectedRecords = buildCreateRecordsPayload(fixture.fields, config);
-  await persistCachedCreatePayload(baseId, fixture.tableId, {
-    fixtureVersion: RECORD_CREATE_FIXTURE_VERSION,
-    rowCount: config.rowCount,
-    fieldIds,
-    records: expectedRecords,
-  });
 
   return {
     expectedRecords,
@@ -401,6 +395,7 @@ const prepareRecordCreateFixture = async (
       new URL(import.meta.url),
       new URL("./record-create-model.ts", import.meta.url),
       new URL("../seed-cache.ts", import.meta.url),
+      new URL("../seed-metadata.ts", import.meta.url),
     ],
   });
   const cachedTable =
@@ -410,6 +405,8 @@ const prepareRecordCreateFixture = async (
   if (cachedTable) {
     try {
       const tableMeta = await getTable(baseId, cachedTable.id);
+      const manifest = parseCachedCreatePayload(tableMeta.description);
+      if (!manifest) throw new Error("Missing record create seed metadata");
       const fixture = await buildBaseRecordCreateFixture(
         baseId,
         cachedTable.id,
@@ -421,7 +418,7 @@ const prepareRecordCreateFixture = async (
         baseId,
         fixture,
         config,
-        parseCachedCreatePayload(tableMeta.description),
+        manifest,
       );
       return {
         ...fixture,

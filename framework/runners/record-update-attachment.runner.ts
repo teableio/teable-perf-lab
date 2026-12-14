@@ -34,6 +34,8 @@ import {
   findSeedTable,
   type SeedCacheInfo,
 } from "../seed-cache";
+import { describeSeed, seedDigest } from "../seed-metadata";
+import { scanSeedRecords } from "./seed-records";
 import { chunk } from "../chunk";
 import { forEachRecordPage } from "../record-page-scan";
 import { withPerfTraceStep } from "../trace-collector";
@@ -153,7 +155,7 @@ type CachedAttachmentSeed = {
   fixtureVersion: string;
   rowCount: number;
   attachmentFieldName: string;
-  seededRecordIds: string[];
+  recordIdsHash: string;
 };
 
 const parseCachedAttachmentSeed = (
@@ -177,7 +179,7 @@ const persistCachedAttachmentSeed = async (
   metadata: CachedAttachmentSeed,
 ) => {
   await updateTableDescription(baseId, tableId, {
-    description: `${ATTACHMENT_METADATA_PREFIX}${JSON.stringify(metadata)}`,
+    description: describeSeed(ATTACHMENT_METADATA_PREFIX, metadata),
   });
 };
 
@@ -241,6 +243,8 @@ const prepareAttachmentFixture = async (
     seedCodeFiles: [
       new URL(import.meta.url),
       new URL("../seed-cache.ts", import.meta.url),
+      new URL("../seed-metadata.ts", import.meta.url),
+      new URL("./seed-records.ts", import.meta.url),
     ],
   });
 
@@ -276,8 +280,7 @@ const prepareAttachmentFixture = async (
           !cachedSeed ||
           cachedSeed.fixtureVersion !== ATTACHMENT_FIXTURE_VERSION ||
           cachedSeed.rowCount !== config.rowCount ||
-          cachedSeed.attachmentFieldName !== config.attachmentFieldName ||
-          cachedSeed.seededRecordIds.length !== config.rowCount
+          cachedSeed.attachmentFieldName !== config.attachmentFieldName
         ) {
           throw new Error(
             `Missing or stale cached attachment seed metadata for ${actualTableName}`,
@@ -289,11 +292,13 @@ const prepareAttachmentFixture = async (
           viewId,
           titleFieldId: titleField.id,
           attachmentFieldId: attachmentField.id,
-          seededRecords: cachedSeed.seededRecordIds.map((recordId, index) => ({
-            rowOffset: index,
-            rowNumber: index + 1,
-            recordId,
-          })),
+          seededRecords: await scanSeedRecords(
+            cachedTable.id,
+            titleField.id,
+            config.rowCount,
+            (row) => titleForRow(config, row),
+            cachedSeed.recordIdsHash,
+          ),
           seedBatchDurations: [0],
           seedCacheInfo,
           seedCacheHit: true,
@@ -369,7 +374,7 @@ const prepareAttachmentFixture = async (
       fixtureVersion: ATTACHMENT_FIXTURE_VERSION,
       rowCount: config.rowCount,
       attachmentFieldName: config.attachmentFieldName,
-      seededRecordIds: seededRecords.map((record) => record.recordId),
+      recordIdsHash: seedDigest(seededRecords),
     });
 
     return {

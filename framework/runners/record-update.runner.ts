@@ -23,6 +23,8 @@ import {
   findSeedTable,
   type SeedCacheInfo,
 } from "../seed-cache";
+import { describeSeed, seedDigest } from "../seed-metadata";
+import { scanSeedRecords } from "./seed-records";
 import {
   buildPerfTraceHeaders,
   recordPerfTraceRefFromHeaders,
@@ -326,8 +328,8 @@ const seedRecords = async (
 type CachedRecordUpdateSeed = {
   fixtureVersion: string;
   rowCount: number;
-  fieldIds: string[];
-  seededRecords: SeededRecord[];
+  fieldIdsHash: string;
+  recordIdsHash: string;
 };
 
 const parseCachedRecordUpdateSeed = (
@@ -351,27 +353,12 @@ const persistCachedRecordUpdateSeed = async (
   metadata: CachedRecordUpdateSeed,
 ) => {
   await updateTableDescription(baseId, tableId, {
-    description: `${RECORD_UPDATE_METADATA_PREFIX}${JSON.stringify(metadata)}`,
+    description: describeSeed(RECORD_UPDATE_METADATA_PREFIX, metadata),
   });
 };
 
 const getFieldIds = (fixture: Pick<RecordUpdateFixture, "fields">) =>
   fixture.fields.map((field) => field.id);
-
-const resolveCachedSeededRecords = (
-  fixture: Pick<RecordUpdateFixture, "fields">,
-  config: RecordUpdateCaseConfig,
-  cachedSeed?: CachedRecordUpdateSeed,
-) => {
-  if (
-    cachedSeed?.fixtureVersion === RECORD_UPDATE_FIXTURE_VERSION &&
-    cachedSeed.rowCount === config.rowCount &&
-    cachedSeed.seededRecords.length === config.rowCount &&
-    JSON.stringify(cachedSeed.fieldIds) === JSON.stringify(getFieldIds(fixture))
-  ) {
-    return cachedSeed.seededRecords;
-  }
-};
 
 const prepareRecordUpdateFixture = async (
   baseId: string,
@@ -392,6 +379,8 @@ const prepareRecordUpdateFixture = async (
       new URL(import.meta.url),
       new URL("./record-update-model.ts", import.meta.url),
       new URL("../seed-cache.ts", import.meta.url),
+      new URL("../seed-metadata.ts", import.meta.url),
+      new URL("./seed-records.ts", import.meta.url),
     ],
   });
   const cachedTable =
@@ -409,20 +398,30 @@ const prepareRecordUpdateFixture = async (
         seedCacheHit: true,
         reusableSeed: true,
       };
-      const cachedSeededRecords = resolveCachedSeededRecords(
-        cachedFixture,
-        config,
-        parseCachedRecordUpdateSeed(tableMeta.description),
+      const manifest = parseCachedRecordUpdateSeed(tableMeta.description);
+      const title = cachedFixture.fields.find(
+        (field) => field.name === "Title",
       );
-      if (!cachedSeededRecords) {
+      if (
+        !title ||
+        manifest?.fixtureVersion !== RECORD_UPDATE_FIXTURE_VERSION ||
+        manifest.rowCount !== config.rowCount ||
+        manifest.fieldIdsHash !== seedDigest(getFieldIds(cachedFixture))
+      ) {
         throw new Error(
           `Missing cached record update ids for ${seedCacheInfo.seedTableName}`,
         );
       }
       const fixture = {
         ...cachedFixture,
-        seededRecords: cachedSeededRecords,
-        recordIdCacheHit: true,
+        seededRecords: await scanSeedRecords(
+          cachedTable.id,
+          title.id,
+          config.rowCount,
+          (row) => String(getExpectedCellValue(title, row, config, "seed")),
+          manifest.recordIdsHash,
+        ),
+        recordIdCacheHit: false,
       };
       await assertSampleRecordsState(fixture, config, "seed");
       return fixture;
@@ -456,8 +455,8 @@ const prepareRecordUpdateFixture = async (
     await persistCachedRecordUpdateSeed(baseId, table.id, {
       fixtureVersion: RECORD_UPDATE_FIXTURE_VERSION,
       rowCount: config.rowCount,
-      fieldIds: getFieldIds(baseFixture),
-      seededRecords: seeded.seededRecords,
+      fieldIdsHash: seedDigest(getFieldIds(baseFixture)),
+      recordIdsHash: seedDigest(seeded.seededRecords),
     });
 
     return {

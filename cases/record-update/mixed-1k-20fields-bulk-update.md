@@ -31,7 +31,7 @@ bulk update path.
 - Seeds 1,000 deterministic records in one 1,000-record batch with `seed-`
   values.
 - Resolves field ids and the first grid view id.
-- On cache hit, reuses cached record ids from the seed table metadata. The
+- On cache hit, restores IDs by title and checks their original digest. The
   field-family and narrow-payload variants reuse this exact fixture rather than
   rebuilding equivalent 1,000-row tables.
 
@@ -57,7 +57,7 @@ Sample verification is recorded separately as `verifyUpdatedMs`.
 ## Verification
 
 - The update response must contain 1,000 updated record ids.
-- Rows 1, 500, and 1,000 must keep their cached record ids.
+- Rows 1, 500, and 1,000 must keep their original record ids.
 - Rows 1, 500, and 1,000 are verified as typed samples against the deterministic
   update payload.
 
