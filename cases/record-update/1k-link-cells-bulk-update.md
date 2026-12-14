@@ -28,8 +28,8 @@ The measured request is the multi-record update
   many-one `Linked` field pointing at the foreign table.
 - Each host row `i` is seeded to link foreign row `i` (identity permutation).
 - With seed caching enabled both tables are named from `seedHash` and built
-  once into the seed dump; seeded host record ids are persisted in the host
-  table description. `seedReady` revalidates the link field type and that the
+  once into the seed dump. Restore scans host titles and checks the original
+  record ID digest. `seedReady` revalidates the link field type and that the
   sample link titles still match the seed permutation (a crashed run left at
   the update permutation fails this and rebuilds).
 

@@ -14,7 +14,7 @@ in the table and one field in every request record.
 ## Seed Phase
 
 Create one reusable one-field table with 1,000 deterministic `seed-title-`
-values and cached record ids.
+values. Recover record IDs by title and check their digest on reuse.
 
 ## Execute Phase
 

@@ -24,6 +24,8 @@ import {
   findSeedTable,
   type SeedCacheInfo,
 } from "../seed-cache";
+import { describeSeed, seedDigest } from "../seed-metadata";
+import { scanSeedRecords } from "./seed-records";
 import { withPerfTraceStep } from "../trace-collector";
 import type {
   PerfCaseFor,
@@ -158,7 +160,7 @@ type CachedLinkSeed = {
   fixtureVersion: string;
   rowCount: number;
   linkFieldName: string;
-  seededRecordIds: string[];
+  recordIdsHash: string;
 };
 
 const parseCachedLinkSeed = (
@@ -182,7 +184,7 @@ const persistCachedLinkSeed = async (
   metadata: CachedLinkSeed,
 ) => {
   await updateTableDescription(baseId, tableId, {
-    description: `${RECORD_UPDATE_LINK_METADATA_PREFIX}${JSON.stringify(metadata)}`,
+    description: describeSeed(RECORD_UPDATE_LINK_METADATA_PREFIX, metadata),
   });
 };
 
@@ -301,6 +303,8 @@ const prepareLinkFixture = async (
     seedCodeFiles: [
       new URL(import.meta.url),
       new URL("../seed-cache.ts", import.meta.url),
+      new URL("../seed-metadata.ts", import.meta.url),
+      new URL("./seed-records.ts", import.meta.url),
       new URL("./link-fixture.shared.ts", import.meta.url),
     ],
   });
@@ -334,8 +338,7 @@ const prepareLinkFixture = async (
           !cachedSeed ||
           cachedSeed.fixtureVersion !== RECORD_UPDATE_LINK_FIXTURE_VERSION ||
           cachedSeed.rowCount !== config.rowCount ||
-          cachedSeed.linkFieldName !== config.linkFieldName ||
-          cachedSeed.seededRecordIds.length !== config.rowCount
+          cachedSeed.linkFieldName !== config.linkFieldName
         ) {
           throw new Error(
             `Missing or stale cached link seed metadata for ${hostTableName}`,
@@ -360,11 +363,13 @@ const prepareLinkFixture = async (
             foreignFields,
             cachedForeign.name,
           ),
-          seededRecords: cachedSeed.seededRecordIds.map((recordId, index) => ({
-            rowOffset: index,
-            rowNumber: index + 1,
-            recordId,
-          })),
+          seededRecords: await scanSeedRecords(
+            cachedHost.id,
+            titleField.id,
+            config.rowCount,
+            (row) => `${config.generator.titlePrefix} ${row}`,
+            cachedSeed.recordIdsHash,
+          ),
           seedBatchDurations: [0],
           seedCacheInfo,
           seedCacheHit: true,
@@ -493,7 +498,7 @@ const prepareLinkFixture = async (
       fixtureVersion: RECORD_UPDATE_LINK_FIXTURE_VERSION,
       rowCount: config.rowCount,
       linkFieldName: config.linkFieldName,
-      seededRecordIds: seededRecords.map((record) => record.recordId),
+      recordIdsHash: seedDigest(seededRecords),
     });
 
     return {

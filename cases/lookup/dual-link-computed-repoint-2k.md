@@ -56,8 +56,8 @@ Mirrors a bounded version of the customer schema across four tables:
   (identity) for both customer and guest, so the whole graph starts populated for
   the identity permutation.
 - With seed caching the four tables are named from `seedHash` and built once into
-  the seed dump; the seeded order ids and foreign/purchase table ids are
-  persisted in the orders table description. `seedReady` revalidates that the
+  the seed dump. Restore reads the foreign and purchase table IDs, then checks
+  the order ID digest after a title scan. `seedReady` revalidates that the
   sample order rows still resolve to the seed (identity) foreign row.
 
 ## Execute Phase

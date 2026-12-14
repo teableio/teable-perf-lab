@@ -58,8 +58,8 @@ Mirrors a bounded version of the customer schema across four tables:
   the static `purchase_fk` grouping), so every lookup, formula, and downstream
   rollup starts empty.
 - With seed caching the four tables are named from `seedHash` and built once into
-  the seed dump; the seeded order ids and foreign/purchase table ids are
-  persisted in the orders table description. `seedReady` revalidates that the
+  the seed dump. Restore reads the foreign and purchase table IDs, then checks
+  the order ID digest after a title scan. `seedReady` revalidates that the
   sample order rows still have empty lookups.
 
 ## Execute Phase

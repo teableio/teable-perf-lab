@@ -13,7 +13,7 @@ in the same 20-field fixture used by the aggregate mixed update case.
 
 ## Seed Phase
 
-Reuse the deterministic `mixed-1k-20fields` fixture and its cached record ids.
+Reuse the deterministic `mixed-1k-20fields` fixture after matching its record IDs by title and checking their digest.
 
 ## Execute Phase
 

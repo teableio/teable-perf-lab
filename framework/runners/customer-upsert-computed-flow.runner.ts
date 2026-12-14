@@ -36,6 +36,8 @@ import {
   findSeedTable,
   type SeedCacheInfo,
 } from "../seed-cache";
+import { describeSeed, seedDigest } from "../seed-metadata";
+import { scanSeedRecords } from "./seed-records";
 import { withPerfTraceStep } from "../trace-collector";
 import {
   PerfRunDiagnosticError,
@@ -136,9 +138,9 @@ type CachedSeed = {
   purchaseCount: number;
   usersTableId: string;
   purchaseTableId: string;
-  userRecordIds: string[];
-  orderRecordIds: string[];
-  purchaseRecordIds: string[];
+  userIdsHash: string;
+  orderIdsHash: string;
+  purchaseIdsHash: string;
 };
 
 type ExecuteState = {
@@ -767,12 +769,12 @@ const createFixture = async (
       purchaseCount: purchaseCount(config),
       usersTableId: users.id,
       purchaseTableId: purchases.id,
-      userRecordIds: seededUsers.ids,
-      orderRecordIds: seededOrders.ids,
-      purchaseRecordIds: seededPurchases.ids,
+      userIdsHash: seedDigest(seededUsers.ids),
+      orderIdsHash: seedDigest(seededOrders.ids),
+      purchaseIdsHash: seedDigest(seededPurchases.ids),
     };
     await updateTableDescription(baseId, orders.id, {
-      description: `${METADATA_PREFIX}${JSON.stringify(metadata)}`,
+      description: describeSeed(METADATA_PREFIX, metadata),
     });
     return fixture;
   } catch (error) {
@@ -816,10 +818,7 @@ const restoreFixture = async (
       metadata.fixtureVersion !== FIXTURE_VERSION ||
       metadata.userCount !== config.userCount ||
       metadata.orderCount !== config.orderCount ||
-      metadata.purchaseCount !== purchaseCount(config) ||
-      metadata.userRecordIds.length !== config.userCount ||
-      metadata.orderRecordIds.length !== config.orderCount ||
-      metadata.purchaseRecordIds.length !== purchaseCount(config)
+      metadata.purchaseCount !== purchaseCount(config)
     ) {
       throw new Error("cached metadata is missing or stale");
     }
@@ -829,32 +828,44 @@ const restoreFixture = async (
       discoveredUsersTableId: users.id,
       discoveredPurchaseTableId: purchases.id,
     });
+    const userFields = resolveUserFields(
+      (await getFields(users.id)) as NamedField[],
+    );
+    const orderFields = resolveOrderFields(
+      (await getFields(orders.id)) as NamedField[],
+    );
+    const purchaseFields = resolvePurchaseFields(
+      (await getFields(purchases.id)) as NamedField[],
+    );
     return {
       usersTableId: companionIds.usersTableId,
       ordersTableId: orders.id,
       ordersTableName: orders.name,
       purchaseTableId: companionIds.purchaseTableId,
-      userFields: resolveUserFields(
-        (await getFields(users.id)) as NamedField[],
+      userFields,
+      orderFields,
+      purchaseFields,
+      userRecords: await scanSeedRecords(
+        users.id,
+        userFields.title,
+        metadata.userCount,
+        userTitle,
+        metadata.userIdsHash,
       ),
-      orderFields: resolveOrderFields(
-        (await getFields(orders.id)) as NamedField[],
+      orderRecords: await scanSeedRecords(
+        orders.id,
+        orderFields.values.Title,
+        metadata.orderCount,
+        orderTitle,
+        metadata.orderIdsHash,
       ),
-      purchaseFields: resolvePurchaseFields(
-        (await getFields(purchases.id)) as NamedField[],
+      purchaseRecords: await scanSeedRecords(
+        purchases.id,
+        purchaseFields.title,
+        metadata.purchaseCount,
+        purchaseTitle,
+        metadata.purchaseIdsHash,
       ),
-      userRecords: metadata.userRecordIds.map((recordId, index) => ({
-        rowNumber: index + 1,
-        recordId,
-      })),
-      orderRecords: metadata.orderRecordIds.map((recordId, index) => ({
-        rowNumber: index + 1,
-        recordId,
-      })),
-      purchaseRecords: metadata.purchaseRecordIds.map((recordId, index) => ({
-        rowNumber: index + 1,
-        recordId,
-      })),
       seedBatchDurations: [0],
       seedCacheInfo,
       seedCacheHit: true,
@@ -933,6 +944,8 @@ const prepareFixture = async (
       new URL(import.meta.url),
       new URL("./customer-upsert-computed-flow-model.ts", import.meta.url),
       new URL("../seed-cache.ts", import.meta.url),
+      new URL("../seed-metadata.ts", import.meta.url),
+      new URL("./seed-records.ts", import.meta.url),
     ],
   });
   return (

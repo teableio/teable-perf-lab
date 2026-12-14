@@ -28,8 +28,8 @@ The measured request is the multi-record update
 - Inserts 100 deterministic records in a single 100-record batch with
   `Attachment row <n>` titles; the attachment column starts empty.
 - With seed caching enabled the table is named from `seedHash` and built once
-  into the seed dump. Seeded record ids are persisted in the table description
-  so cache hits can address the same rows. `seedReady` revalidates titles, row
+  into the seed dump. Restore scans titles and checks the record ID digest
+  before reusing the same rows. `seedReady` revalidates titles, row
   count, and that the attachment column is still empty (a crashed prior run
   that left attachments behind fails this and rebuilds).
 

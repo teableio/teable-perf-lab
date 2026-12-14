@@ -32,11 +32,10 @@ update record field values.
   from `Mixed row 00001` through `Mixed row 10000`.
 - Uses the first plain grid view with no sort, filter, or group so manual view
   order is observable.
-- On cache miss, reads the initial view order once and stores the reorder
-  metadata in the seed table description: original record ids, anchor id, moved
-  block ids, and restore anchor id.
-- On cache hit, reuses the cached reorder metadata when version, row count, and
-  field ids still match.
+- Stores the fixture version, row count and digests of the field IDs and
+  ordered record IDs in the table description.
+- On cache hit, verifies those values and the initial titles, then derives the
+  moved block and both anchors from the verified view order before timing.
 
 ## Execute Phase
 

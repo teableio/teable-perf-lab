@@ -22,6 +22,7 @@ import {
   findSeedTable,
   type SeedCacheInfo,
 } from "../seed-cache";
+import { describeSeed, seedDigest } from "../seed-metadata";
 import { forEachRecordPage } from "../record-page-scan";
 import { withPerfTraceStep } from "../trace-collector";
 import type {
@@ -32,7 +33,6 @@ import type {
   PerfRunResult,
   PerfRunnerKind,
   RecordReorderCaseConfig,
-  RecordUndoRedoBaseCaseConfig,
 } from "../types";
 import {
   recordReplayMixed20Fields,
@@ -102,10 +102,14 @@ const RECORD_REORDER_METADATA_PREFIX = "perf-lab-record-reorder:";
 const DEFAULT_PAGE_SIZE = 1_000;
 const RECORD_REORDER_RUNNER = "record-reorder" as PerfRunnerKind;
 
-type CachedReorderOrder = {
+type ReorderManifest = {
   fixtureVersion: string;
   rowCount: number;
-  fieldIds: string[];
+  fieldIdsHash: string;
+  recordIdsHash: string;
+};
+
+type CachedReorderOrder = {
   initialRecordIds: string[];
   anchorRecordId: string;
   movedRecordIds: string[];
@@ -317,14 +321,14 @@ const getFieldIds = (fixture: Pick<ReorderFixture, "fields">) =>
 
 const parseCachedReorderOrder = (
   description: string | null | undefined,
-): CachedReorderOrder | undefined => {
+): ReorderManifest | undefined => {
   if (!description?.startsWith(RECORD_REORDER_METADATA_PREFIX)) {
     return;
   }
   try {
     return JSON.parse(
       description.slice(RECORD_REORDER_METADATA_PREFIX.length),
-    ) as CachedReorderOrder;
+    ) as ReorderManifest;
   } catch {
     return;
   }
@@ -333,15 +337,14 @@ const parseCachedReorderOrder = (
 const persistCachedReorderOrder = async (
   baseId: string,
   tableId: string,
-  metadata: CachedReorderOrder,
+  metadata: ReorderManifest,
 ) => {
   await updateTableDescription(baseId, tableId, {
-    description: `${RECORD_REORDER_METADATA_PREFIX}${JSON.stringify(metadata)}`,
+    description: describeSeed(RECORD_REORDER_METADATA_PREFIX, metadata),
   });
 };
 
 const buildCachedReorderOrder = (
-  fixture: Pick<ReorderFixture, "fields">,
   config: RecordReorderCaseConfig,
   orderedRecords: OrderedRecord[],
 ): CachedReorderOrder => {
@@ -363,31 +366,11 @@ const buildCachedReorderOrder = (
   }
 
   return {
-    fixtureVersion: RECORD_REORDER_FIXTURE_VERSION,
-    rowCount: config.rowCount,
-    fieldIds: getFieldIds(fixture),
     initialRecordIds,
     anchorRecordId,
     movedRecordIds,
     restoreAnchorRecordId,
   };
-};
-
-const resolveCachedReorderOrder = (
-  fixture: Pick<ReorderFixture, "fields">,
-  config: RecordReorderCaseConfig,
-  cachedOrder?: CachedReorderOrder,
-) => {
-  if (
-    cachedOrder?.fixtureVersion === RECORD_REORDER_FIXTURE_VERSION &&
-    cachedOrder.rowCount === config.rowCount &&
-    cachedOrder.initialRecordIds.length === config.rowCount &&
-    cachedOrder.movedRecordIds.length === config.reorder.blockSize &&
-    JSON.stringify(cachedOrder.fieldIds) ===
-      JSON.stringify(getFieldIds(fixture))
-  ) {
-    return cachedOrder;
-  }
 };
 
 const getSeedConfig = (config: RecordReorderCaseConfig) => ({
@@ -415,6 +398,7 @@ const prepareFixture = async (
     seedCodeFiles: [
       new URL(import.meta.url),
       new URL("../seed-cache.ts", import.meta.url),
+      new URL("../seed-metadata.ts", import.meta.url),
     ],
   });
   const cachedTable =
@@ -431,23 +415,23 @@ const prepareFixture = async (
         seedCacheHit: true,
         reusableSeed: true,
       };
-      const cachedOrder = resolveCachedReorderOrder(
-        fixture,
-        config,
-        parseCachedReorderOrder(tableMeta.description),
-      );
-      if (!cachedOrder) {
-        throw new Error(
-          `Missing cached record reorder order for ${seedCacheInfo.seedTableName}`,
-        );
+      const manifest = parseCachedReorderOrder(tableMeta.description);
+      if (
+        manifest?.fixtureVersion !== RECORD_REORDER_FIXTURE_VERSION ||
+        manifest.rowCount !== config.rowCount ||
+        manifest.fieldIdsHash !== seedDigest(getFieldIds(fixture))
+      ) {
+        throw new Error("Stale reorder seed metadata");
       }
-      const fixtureWithOrder = {
+      const orderedRecords = await readInitialOrder(fixture, config);
+      if (manifest.recordIdsHash !== seedDigest(orderedRecords)) {
+        throw new Error("Stale reorder record identity");
+      }
+      return {
         ...fixture,
-        cachedOrder,
+        cachedOrder: buildCachedReorderOrder(config, orderedRecords),
         orderCacheHit: true,
       };
-      await assertSeedReady(fixtureWithOrder, config);
-      return fixtureWithOrder;
     } catch (error) {
       console.warn(
         `Invalid cached record reorder seed ${seedCacheInfo.seedTableName}; rebuilding`,
@@ -486,19 +470,14 @@ const prepareFixture = async (
       orderCacheHit: false,
       reusableSeed: seedCacheInfo.enabled,
     };
-    const orderedRecords = await readOrderedRecords(fixture, config);
-    assertOrderMatches(
-      orderedRecords,
-      config,
-      buildInitialRowNumbers(config),
-      "initial order",
-    );
-    const cachedOrder = buildCachedReorderOrder(
-      fixture,
-      config,
-      orderedRecords,
-    );
-    await persistCachedReorderOrder(baseId, table.id, cachedOrder);
+    const orderedRecords = await readInitialOrder(fixture, config);
+    const cachedOrder = buildCachedReorderOrder(config, orderedRecords);
+    await persistCachedReorderOrder(baseId, table.id, {
+      fixtureVersion: RECORD_REORDER_FIXTURE_VERSION,
+      rowCount: config.rowCount,
+      fieldIdsHash: seedDigest(getFieldIds(fixture)),
+      recordIdsHash: seedDigest(orderedRecords),
+    });
     return {
       ...fixture,
       cachedOrder,
@@ -587,7 +566,7 @@ const assertOrderMatches = (
   }
 };
 
-const assertSeedReady = async (
+const readInitialOrder = async (
   fixture: ReorderFixture,
   config: RecordReorderCaseConfig,
 ) => {
@@ -598,9 +577,7 @@ const assertSeedReady = async (
     buildInitialRowNumbers(config),
     "seed ready order",
   );
-  return {
-    checkedRecords: orderedRecords.length,
-  };
+  return orderedRecords;
 };
 
 const buildInitialRowNumbers = (config: RecordReorderCaseConfig) =>
@@ -1157,6 +1134,11 @@ const cleanupReorderFixture = async ({
     }
   }
 };
+
+const assertSeedReady = async (
+  fixture: ReorderFixture,
+  config: RecordReorderCaseConfig,
+) => ({ checkedRecords: (await readInitialOrder(fixture, config)).length });
 
 const recordReorderLifecycleSpec: RecordMutationLifecycleSpec<
   RecordReorderCaseConfig,
